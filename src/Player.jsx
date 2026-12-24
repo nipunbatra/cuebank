@@ -46,9 +46,9 @@ export function usePlayer(onError) {
   return {audio,now,toggle,stop}
 }
 
-export function PlayControl({item,player,loop=false,children}) {
+export function PlayControl({item,player,loop=false,children,compact=false}) {
   const playing = player.now.id===item.id && player.now.playing
-  const name = (playing?'Pause ':'Play ')+item.title
+  const name = (playing?'Pause ':'Play ')+(compact?'current sound':item.title)
   return <button className={'playControl '+(playing?'playing':'')} aria-label={name}
     title={name} onClick={()=>player.toggle(item,null,loop)}>
     {playing ? <Pause size={17} weight="fill"/> : <Play size={17} weight="fill"/>}

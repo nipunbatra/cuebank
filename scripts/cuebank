@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Search or copy local Cuebank masters from any project. No network required."""
+from pathlib import Path
+import argparse, hashlib, json, shutil
+parser=argparse.ArgumentParser(description=__doc__, epilog='Examples: cuebank search tabla   |   cuebank get stepwell whip -o assets/audio')
+parser.add_argument('action', choices=['search','get','list'])
+parser.add_argument('terms', nargs='*',help='Keywords for search, or exact IDs for get')
+parser.add_argument('--format',choices=['wav','mp3'],default='wav')
+parser.add_argument('--type',choices=['effect','score'])
+parser.add_argument('--json',action='store_true')
+parser.add_argument('-o','--output',type=Path,help='Destination directory for get')
+args=parser.parse_args()
+public=Path(__file__).resolve().parents[1]/'public'
+rows=json.loads((public/'library.json').read_text())
+if args.type:rows=[r for r in rows if r['type']==args.type]
+if args.action=='get':
+    if not args.output or not args.terms:parser.error('Specify one or more IDs and an output directory')
+    by_id={r['id']:r for r in rows}
+    ids=list(dict.fromkeys(args.terms))
+    if not all(i in by_id for i in ids):parser.error('Unknown ID. Run cuebank search with a keyword.')
+    rows=[by_id[i] for i in ids]
+    files=[]
+    for r in rows:
+        filename=r['id']+'.'+args.format
+        src=public/'audio'/filename
+        dest=args.output/filename
+        if dest.exists() or dest.is_symlink():parser.error('File already exists: '+str(dest))
+        if hashlib.sha256(src.read_bytes()).hexdigest()!=r[args.format+'SHA256']:parser.error('File failed verification: '+filename)
+        files.append((src,dest))
+    args.output.mkdir(parents=True,exist_ok=True)
+    for src,dest in files:
+        with src.open('rb') as a,dest.open('xb') as b:shutil.copyfileobj(a,b)
+        if not args.json:print(dest)
+else:
+    def matches(row):
+        text=' '.join([row['id'],row['title'],row['category'],row['type'],row['description'],*row['tags']]).lower()
+        return all(word in text for word in ' '.join(args.terms).lower().split())
+    rows=[r for r in rows if matches(r)]
+    if not args.json:
+        for r in rows:
+            print(f"{r['id']:13} {r['title']:19} {r['category']:13} {r['seconds']:6.2f}s   {r['description'] or ', '.join(r['tags'][:4])}")
+        if not rows:print('No matches')
+if args.json:print(json.dumps(rows,indent=2))

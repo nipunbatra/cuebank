@@ -2,7 +2,7 @@ import React, {useEffect, useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Heart, SlidersHorizontal, MagnifyingGlass, DownloadSimple, Plus, Check, X,
   Repeat, ArrowsDownUp, ArrowUpRight, CaretDown, Lightning, CursorClick, Wind,
-  HandPalm, WaveSine, MusicNotes, FilmStrip, LinkSimple, Stack, ArrowRight} from '@phosphor-icons/react'
+  HandPalm, WaveSine, MusicNotes, FilmStrip, Stack, ArrowRight, Books, Shuffle, Clock, FolderSimple, CaretRight} from '@phosphor-icons/react'
 import '@fontsource-variable/geist'
 import '@fontsource-variable/geist-mono'
 import './style.css'
@@ -11,13 +11,19 @@ import scores from './scores.json'
 import {usePlayer,PlayControl,Wave} from './Player'
 import Mixer,{byId,layer} from './Mixer'
 
+import {CopyButton,PlayerBar,ProjectPack,Reference,kits,scoreGroups,matches,clock} from './Discover'
+
 const categories = {Impacts:Lightning,Motion:Wind,Foley:HandPalm,Ambience:WaveSine,Interface:CursorClick,Cinematic:FilmStrip}
 const filters=['All sounds',...Object.keys(categories)]
-const scoreFilters=['All scores','Narration','Demos','Cinematic','Upbeat']
-const useCases={Narration:['margin','proof','afterhours','horizon'],Demos:['vector','timelapse','afterhours'],Cinematic:['margin','horizon','proof'],Upbeat:['timelapse','courtyard','latitude','vector']}
+const scoreFilters=['All scores',...Object.keys(scoreGroups)]
+const lengthOptions=['Any length','Under 1s','1–5s','5–30s','30s–2 min','Over 2 min']
+const inRange=[()=>true,s=>s<1,s=>s>=1 && s<5,s=>s>=5 && s<30,s=>s>=30 && s<=120,s=>s>120]
 const library=[...data.items,...scores.items]
 const durationText=item=>item.score?Math.floor(Math.round(item.seconds)/60)+':'+String(Math.round(item.seconds)%60).padStart(2,'0'):item.seconds.toFixed(2)+'s'
 const choices=new URLSearchParams(location.search)
+const initialItem=Object.hasOwn(byId,choices.get('sound'))?byId[choices.get('sound')]:null
+const initialKit=Object.hasOwn(kits,choices.get('kit'))?choices.get('kit'):''
+const sortIds=['featured','short','long','name','newest']
 const sorts=['Featured','Shortest first','Longest first','Name A–Z','Newest first']
 const compare=[null,(a,b)=>a.seconds-b.seconds,(a,b)=>b.seconds-a.seconds,(a,b)=>a.title.localeCompare(b.title),(a,b)=>library.indexOf(b)-library.indexOf(a)]
 const repository='https://github.com/nipunbatra/cuebank'
@@ -51,7 +57,7 @@ function Cover({player,music}) {
       <div className="reel flex items-center">
         <PlayControl item={set.reel} player={player}>Play reel</PlayControl>
         <Wave item={set.reel} player={player} cover/>
-        <span className="mono">0:{set.reel.seconds}</span>
+        <span className="mono">{clock(set.reel.seconds)}</span>
       </div>
     </div>
   </section>
@@ -73,43 +79,43 @@ function Modal({title,close,children}) {
   </dialog>
 }
 
-function Download({item}) {
-  const [copy,setCopy]=useState('Copy WAV link')
-  async function copyLink(){
-    try{
-      await navigator.clipboard.writeText(new URL('./audio/'+item.id+'.wav',document.baseURI).href)
-      setCopy('Link copied')
-    }catch{setCopy('Copy unavailable')}
-  }
+function Download({item,player,related,choose}) {
   return <>
-    <div className="micro mb-3">Download sound</div>
+    <div className="micro mb-3">{item.score?'Film score':'Sound effect'}</div>
     <h2>{item.title}</h2>
     <p className="sub">{item.category} · {durationText(item)} · Stereo</p>
     {item.description && <p className="sub">{item.description}</p>}
+    <div className="track-preview"><PlayControl item={item} player={player}/><Wave item={item} player={player}/></div>
+    <p className="keywords">{item.tags.split(' / ').join('  ·  ')}</p>
     <div className="mt-6">
       {['wav','mp3'].map(ext=><a key={ext} className="scene" href={'./audio/'+item.id+'.'+ext} download={'Cuebank - '+item.title+'.'+ext}>
         <span className="grow"><strong>{ext.toUpperCase()}</strong><small>{ext==='wav'?'48 kHz, 16-bit PCM · Best for editing':'Compressed copy · Best for sharing'}</small></span>
         <DownloadSimple size={22}/>
       </a>)}
     </div>
-    <button onClick={copyLink} className="text-action mt-5" aria-live="polite"><LinkSimple size={18}/>{copy}</button>
+    <Reference item={item}/>
+    <div className="related">
+      <div className="micro">More like this</div>
+      {related.map(next=><button key={next.id} onClick={()=>choose(next)}>{next.title}<span>{durationText(next)}</span><CaretRight size={15}/></button>)}
+    </div>
   </>
 }
 
 function SoundRow({item,player,saved,added,onSave,onAdd,onDownload}) {
-  const {id,title,category,seconds}=item
+  const {id,title,category}=item
   const Symbol=item.score?MusicNotes:categories[category]
   const [loop,setLoop]=useState(false)
   const active=player.now.id===id
   const saveName=(saved?'Unsave ':'Save ')+title
   const addName=added?'Open mixer with '+title:'Add '+title+' to mixer'
   return <li className={'sound-row columns '+(item.score?'score-row ':'')+(active&&player.now.playing?'active':'')}>
-    <div className="sound-name flex items-center">
+    <div className="sound-name flex items-center min-w-0">
       <PlayControl item={item} player={player} loop={loop}/>
       <div className="name-wrap">
-        <button className="title" onClick={()=>player.toggle(item,null,loop)}>{title}</button>
+        <a className="title" href={'?sound='+item.id} title={'Details and links for '+title}
+          onClick={e=>{if(!e.ctrlKey && !e.metaKey && !e.shiftKey){e.preventDefault();onDownload()}}}>{title}</a>
         <span className="compact-meta">{category} <span>·</span> {durationText(item)}</span>
-        {item.score && <div className="use-note">{item.description}</div>}
+        <div className="use-note">{item.description||item.tags.split(' / ').slice(0,3).join(' · ')}</div>
       </div>
       {category==='Ambience' && <button className={'loop icon '+(loop?'selected':'')} aria-label={'Loop '+title}
         aria-pressed={loop} title={loop?'Disable loop':'Enable loop'} onClick={()=>{
@@ -133,15 +139,21 @@ function SoundRow({item,player,saved,added,onSave,onAdd,onDownload}) {
 }
 
 function Library() {
-  const [tab,setTab]=useState(choices.get('tab')==='scores'?'Scores':'Library')
+  const [tab,setTab]=useState(initialItem?.score || choices.get('tab')==='scores'?'Scores':'Library')
   const music=tab==='Scores'
   const options=music?scoreFilters:tab==='Saved'?['All saved','Effects','Scores']:filters
   const [saved,setSaved]=useLibraryState('saved',id=>Object.hasOwn(byId,id))
   const [layers,setLayers]=useLibraryState('mix',l=>l && Object.hasOwn(byId,l.id) && l.level>=0 && l.level<=100 && l.times>=1 && l.times<=4 && l.start>=0 && l.start<=160)
   const [category,setCategory]=useState(options.includes(choices.get('category'))?choices.get('category'):options[0])
-  const [query,setQuery]=useState('')
-  const [sort,setSort]=useState(()=>new URLSearchParams(location.search).get('sort')==='newest'?4:0)
-  const [modal,setModal]=useState(null)
+  const [query,setQuery]=useState(choices.get('q')||'')
+  const [kit,setKit]=useState(initialKit)
+  const [length,setLength]=useState(inRange[+choices.get('length')]?+choices.get('length'):0)
+  const isSaved=tab==='Saved'
+  const globalSearch=!isSaved && query.trim() && category===options[0]
+  const mixed=isSaved || globalSearch || kit
+  const [scope,setScope]=useState(['Scores','Effects'].includes(choices.get('scope'))?choices.get('scope'):'All')
+  const [sort,setSort]=useState(Math.max(0,sortIds.indexOf(choices.get('sort'))))
+  const [modal,setModal]=useState(initialItem)
   const [toast,notify]=useState(null)
   const player=usePlayer(msg=>notify({msg}))
   const search=useRef(null)
@@ -163,6 +175,7 @@ function Library() {
 
   function browse(next){
     player.stop()
+    setKit('');setLength(0);setScope('All')
     setTab(next)
     setQuery('')
     setCategory(next==='Scores'?scoreFilters[0]:next==='Saved'?'All saved':filters[0])
@@ -174,9 +187,14 @@ function Library() {
     url.search=''
     if (music) url.searchParams.set('tab','scores')
     if (tab!=='Saved' && category!==options[0]) url.searchParams.set('category',category)
-    if (sort===4) url.searchParams.set('sort','newest')
+    if (sort) url.searchParams.set('sort',sortIds[sort])
+    if(query && !isSaved)url.searchParams.set('q',query)
+    if(kit)url.searchParams.set('kit',kit)
+    if(kit && scope!=='All')url.searchParams.set('scope',scope)
+    if(length)url.searchParams.set('length',length)
+    if(modal?.id)url.search='?sound='+modal.id
     history.replaceState({},'',url)
-  },[tab,category,sort])
+  },[tab,category,sort,kit,length,query,modal,scope])
   function openMixer(){
     player.stop()
     notify(null)
@@ -192,17 +210,37 @@ function Library() {
     setLayers([...layers,layer(item.id,item.score?55:80)])
     notify({msg:item.title+' added',mix:true})
   }
-  const terms=query.trim().toLowerCase().split(/\s+/)
-  const collection=tab==='Saved'?library.filter(item=>saved.includes(item.id)):music?scores.items:data.items
+  const collection=isSaved?library.filter(i=>saved.includes(i.id)):kit?kits[kit].map(id=>byId[id]):globalSearch?library:music?scores.items:data.items
   const results=collection.filter(item=>{
-    const words=[item.title,item.category,item.tags,item.description,item.score?'music instrumental background score':item.category==='Ambience'?'loop background':'one shot'].join(' ').toLowerCase()
-    const match = category===options[0] || (music ? useCases[category]?.includes(item.id)
-      : tab==='Saved' ? (category==='Scores')===Boolean(item.score) : category===item.category)
-    return match && terms.every(t=>words.includes(t))
+    const selected=kit?scope:category
+    const match=selected===(kit?'All':options[0]) || (isSaved || kit ? (selected==='Scores')===Boolean(item.score)
+      : music ? scoreGroups[category]?.includes(item.id) : selected===item.category)
+    return match && inRange[length](item.seconds) && matches(item,query)
   })
   if(sort)results.sort(compare[sort])
-
+  function choose(item){
+    player.stop()
+    setModal(item)
+  }
+  function reset(){
+    player.stop()
+    setQuery('');setKit('');setLength(0);setScope('All');setCategory(options[0])
+  }
+  function pickKit(name){
+    reset();setKit(name===kit?'':name);setSort(0)
+  }
+  function shuffle(){
+    const list=results.length>1?results.filter(i=>i.id!==player.now.id):results
+    if(list.length)player.toggle(list[Math.floor(Math.random()*list.length)])
+  }
+  function similar(item){
+    const tags=item.tags.split(' / ')
+    const rank=i=>Number(i.category===item.category)*3+i.tags.split(' / ').filter(t=>tags.includes(t)).length
+    return library.filter(i=>i.id!==item.id && !!i.score===!!item.score).sort((a,b)=>rank(b)-rank(a)||Math.abs(a.seconds-item.seconds)-Math.abs(b.seconds-item.seconds)).slice(0,3)
+  }
+  const showBar=byId[player.now.id] && !modal && results.includes(byId[player.now.id])
   return <>
+    <a className="skip" href="#browse">Skip to sounds</a>
     <header>
       <div className="frame header-inner">
         <a href="./" aria-label="Cuebank home" className="brand" onClick={e=>{e.preventDefault();browse('Library')}}>
@@ -216,9 +254,9 @@ function Library() {
           </button>
           <button onClick={openMixer}><SlidersHorizontal size={19}/> Mixer {layers.length>0&&<sup>{layers.length}</sup>}</button>
         </nav>
-        <a className="dark-button pack ml-auto" href={music?'./Cuebank-Scores.zip':"./Cuebank-Vol-01.zip?v="+data.packBytes} download title={music?'All instrumental scores · WAV and MP3':'WAV and MP3 · '+(data.packBytes/1e6).toFixed(1)+' MB ZIP'}>
+        {isSaved||kit?<button className="dark-button pack ml-auto" disabled={!results.length} onClick={()=>choose('pack')}><FolderSimple size={20}/>Project ZIP</button>:<a className="dark-button pack ml-auto" href={music?'./Cuebank-Scores.zip?v=16':"./Cuebank-Vol-01.zip?v="+data.packBytes} download title={music?'All instrumental scores · WAV and MP3':'WAV and MP3 · '+(data.packBytes/1e6).toFixed(1)+' MB ZIP'}>
           <DownloadSimple size={19}/>{music?'Get scores':'Download pack'}
-        </a>
+        </a>}
       </div>
     </header>
     <main className="frame">
@@ -226,24 +264,41 @@ function Library() {
         <h1>Saved sounds</h1>
         <p className="sub">{saved.length} {saved.length===1?'sound':'sounds'} saved in this browser.</p>
       </section>}
+      <section id="browse" aria-label="Explore the library">
+        <div className="finder">
+          <div className="search">
+            <MagnifyingGlass size={21}/>
+            <input type="text" aria-label="Search sounds" ref={search} placeholder={isSaved?"Search saved sounds":kit?"Search this collection":category!==options[0]?"Search "+category.toLowerCase():"Search all sounds, instruments and uses…"} value={query}
+              onKeyDown={e=>{if(e.key==='Escape'){setQuery('');search.current.blur()}}}
+              onChange={e=>{player.stop();setQuery(e.target.value)}}/>
+            {query?<button aria-label="Clear search" className="icon" onClick={()=>{player.stop();setQuery('');search.current.focus()}}><X size={17}/></button>:<kbd>/</kbd>}
+          </div>
+          <label className="length-filter">
+            <Clock size={19}/>{lengthOptions[length]}<CaretDown size={15}/>
+            <select aria-label="Filter by duration" value={length} onChange={e=>{player.stop();setLength(+e.target.value)}}>
+              {lengthOptions.map((l,i)=><option key={l} value={i}>{l}</option>)}
+            </select>
+          </label>
+          <button className="shuffle" title="Play a random result" aria-label="Play a random result" disabled={!results.length} onClick={shuffle}><Shuffle size={19}/><span>Surprise me</span></button>
+        </div>
+        {!isSaved && <div className="quick-kits">
+          <span className="micro"><Books size={16}/>Collections</span>
+          {Object.keys(kits).map(name=><button key={name} aria-pressed={kit===name} onClick={()=>pickKit(name)}>{name}{kit===name && <X size={13}/>}</button>)}
+        </div>}
       <div className="tools">
         <div className={"categories "+(music?"score-categories":tab==="Library"?"fx-categories":"")} aria-label="Filter by category">
-          {options.map(name=><button key={name} aria-pressed={category===name}
-            onClick={()=>{player.stop();setCategory(name)}}>{name}</button>)}
+          {(kit?['All','Effects','Scores']:options).map(name=><button key={name} aria-pressed={(kit?scope:category)===name}
+            onClick={()=>{player.stop();if(kit)setScope(name);else setCategory(name)}}>{name}</button>)}
         </div>
-        <div className="search">
-          <MagnifyingGlass size={20}/>
-          <input type="text" aria-label="Search sounds" ref={search} placeholder={music?"Search scores…":"Search sounds…"} value={query}
-            onKeyDown={e=>{if(e.key==='Escape'){setQuery('');search.current.blur()}}}
-            onChange={e=>{player.stop();setQuery(e.target.value)}}/>
-          {query?<button aria-label="Clear search" className="icon" onClick={()=>{setQuery('');search.current.focus()}}><X size={17}/></button>:<kbd>/</kbd>}
-        </div>
+        {!kit && !isSaved && !music && <div className="fast-regions">{['Indian','East Asian'].map(style=><button key={style} className="region-shortcut" onClick={()=>{reset();setTab('Scores');setCategory(style);setSort(0)}}>{style} scores <ArrowUpRight size={15}/></button>)}</div>}
       </div>
+      {kit && <div className="kit-label"><span><strong>{kit}</strong> · {results.length} sounds</span><button onClick={reset}>Clear collection <X size={14}/></button></div>}
+      </section>
       <div className="columns table-head micro">
-        <div>{music?"Score":"Sound"} <span aria-live="polite">({results.length})</span></div>
+        <div>{mixed?"Results":music?"Score":"Sound"} <span aria-live="polite">({results.length})</span></div>
         <div>Waveform</div>
         <div>Duration</div>
-        <div>{music?"Style":"Category"}</div>
+        <div>{music&&!mixed?"Style":"Category"}</div>
         <label className="sort" title="Sort sounds">
           <ArrowsDownUp size={15}/>{sorts[sort]}<CaretDown size={13}/>
           <select aria-label="Sort sounds" value={sort} onChange={e=>setSort(+e.target.value)}>
@@ -260,20 +315,21 @@ function Library() {
             setSaved(saved.filter(id=>id!==item.id))
           }else setSaved([...saved,item.id])
         }}
-        onDownload={()=>{player.stop();setModal(item)}}
+        onDownload={()=>choose(item)}
       />)}</ul>:<div className="empty">
         {collection.length===0?<><Heart size={30}/><h2>Save a sound for later</h2>
           <p>Use the heart next to a sound to keep it here.</p>
           <button className="dark-button" onClick={()=>browse('Library')}>Browse library</button></>:
           <><MagnifyingGlass size={30}/><h2>No matching sounds</h2>
-            <button className="dark-button" onClick={()=>{setQuery('');setCategory(options[0])}}>Clear filters</button></>}
+            <button className="dark-button" onClick={reset}>Clear filters</button></>}
       </div>}
     </main>
+    {showBar && <PlayerBar player={player} items={results} onDownload={choose}/>}
     <footer className="frame flex items-center justify-between gap-3">
-      <span>Made with OpenAI Sound</span><a href={repository} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a>
+      <span>Made with OpenAI Sound</span><div className="catalog-links"><a href="./library.csv" download>CSV</a><a href="./library.json">JSON</a></div><a href={repository} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a>
     </footer>
-    {modal && <Modal title={modal==='mixer'?'Mixer':'Download '+modal.title} close={()=>{player.stop();setModal(null)}}>
-      {modal==='mixer'? <Mixer player={player} layers={layers} setLayers={setLayers} close={()=>{player.stop();setModal(null);if(tab==='Saved')browse('Library')}}/>:<Download item={modal}/>}
+    {modal && <Modal title={modal==='mixer'?'Mixer':modal==='pack'?'Project pack':'Download '+modal.title} close={()=>{player.stop();setModal(null)}}>
+      {modal==='mixer'? <Mixer player={player} layers={layers} setLayers={setLayers} close={()=>{player.stop();setModal(null);if(tab==='Saved')browse('Library')}}/>:modal==='pack'?<ProjectPack items={results}/>:<Download key={modal.id} item={modal} player={player} choose={choose} related={similar(modal)}/>}
     </Modal>}
     {toast && !modal && <div className="toast" role="status">
       {toast.mix&&<Stack size={19}/>}{toast.msg}

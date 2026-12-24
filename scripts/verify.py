@@ -57,3 +57,12 @@ scores = json.loads((root/'src/scores.json').read_text())
 for item in scores['items']+[scores['reel']]:
     check_pair(item['id'],item['seconds'])
 print(len(scores['items']),'scores plus their preview passed')
+
+check_pair('regions-reel',56)
+records=json.loads((public/'library.json').read_text())
+assert len(records)==len(catalog)+len(scores['items'])
+for r in records:
+    for kind in ('wav','mp3'):
+        raw=(public/'audio'/(r['id']+'.'+kind)).read_bytes()
+        assert len(raw)==r[kind+'Bytes'] and hashlib.sha256(raw).hexdigest()==r[kind+'SHA256']
+print('Verified project catalog and hashes')

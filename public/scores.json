@@ -86,5 +86,93 @@
     "seconds": 135.0,
     "wav": "audio/latitude.wav",
     "mp3": "audio/latitude.mp3"
+  },
+  {
+    "id": "neem",
+    "title": "Neem Shade",
+    "category": "Indian",
+    "tags": "india / hindustani / bansuri / flute / drone / tanpura / tabla / gentle / calm / narration",
+    "description": "Bansuri and soft drone for quiet scenes",
+    "score": true,
+    "seconds": 130.5,
+    "wav": "audio/neem.wav",
+    "mp3": "audio/neem.mp3"
+  },
+  {
+    "id": "stepwell",
+    "title": "Stepwell",
+    "category": "Indian",
+    "tags": "india / sitar / tabla / clap / pluck / rhythm / upbeat / demo / bright / movement",
+    "description": "Sitar and hand percussion for lively demos",
+    "score": true,
+    "seconds": 122.0,
+    "wav": "audio/stepwell.wav",
+    "mp3": "audio/stepwell.mp3"
+  },
+  {
+    "id": "kaveri",
+    "title": "Kaveri",
+    "category": "Indian",
+    "tags": "india / carnatic / veena / mridangam / south indian / acoustic / reflective",
+    "description": "Veena slides and a low drum pulse",
+    "score": true,
+    "seconds": 56.87,
+    "wav": "audio/kaveri.wav",
+    "mp3": "audio/kaveri.mp3"
+  },
+  {
+    "id": "saffron",
+    "title": "Saffron Light",
+    "category": "Indian",
+    "tags": "india / kashmir / santoor / strings / sunrise / shimmer / travel / warm",
+    "description": "Ringing strings for sunrise and travel",
+    "score": true,
+    "seconds": 121.63,
+    "wav": "audio/saffron.wav",
+    "mp3": "audio/saffron.mp3"
+  },
+  {
+    "id": "cedar",
+    "title": "Cedar Screen",
+    "category": "Japanese",
+    "tags": "japan / east asian / koto / shakuhachi / flute / spacious / calm / quiet",
+    "description": "Plucked strings and airy flute",
+    "score": true,
+    "seconds": 128.06,
+    "wav": "audio/cedar.wav",
+    "mp3": "audio/cedar.mp3"
+  },
+  {
+    "id": "river",
+    "title": "River Mist",
+    "category": "Chinese",
+    "tags": "china / east asian / guzheng / dizi / flute / serene / slow / landscape",
+    "description": "Floating strings for scenic cutaways",
+    "score": true,
+    "seconds": 57.2,
+    "wav": "audio/river.wav",
+    "mp3": "audio/river.mp3"
+  },
+  {
+    "id": "lantern",
+    "title": "Lantern Walk",
+    "category": "Chinese",
+    "tags": "china / east asian / pipa / erhu / acoustic / bright / motion / playful",
+    "description": "Lively plucked and bowed strings",
+    "score": true,
+    "seconds": 116.61,
+    "wav": "audio/lantern.wav",
+    "mp3": "audio/lantern.mp3"
+  },
+  {
+    "id": "moonjar",
+    "title": "Moon Jar",
+    "category": "Korean",
+    "tags": "korea / east asian / gayageum / zither / janggu / sparse / tactile / slow",
+    "description": "Bent zither notes for reflective pauses",
+    "score": true,
+    "seconds": 56.41,
+    "wav": "audio/moonjar.wav",
+    "mp3": "audio/moonjar.mp3"
   }
 ]

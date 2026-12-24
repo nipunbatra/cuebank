@@ -56,6 +56,7 @@ trims={'pop':-5,'unlock':-6,'rewind':-4,'whip':-2,'drop':-3,'ice':-2,'car':-2,'j
 def master(folder):
     for item in catalog:
         key=item['id']
+        if item['category']=='Cinematic':continue  # edited in longform.py
         x=read(folder/(key+'.wav'))
         x-=x.mean(axis=0)
         if key in cuts:
