@@ -39,7 +39,7 @@ function Timeline({video,player}) {
       <Wave item={video} player={player}/>
       <a className="icon" href={video.url} download={'Cuebank - '+video.title+'.mp3'} aria-label="Download mix MP3" title="Download mix MP3"><DownloadSimple size={21}/></a>
     </div>
-    <div className="tracks">
+    <div className="video-tracks">
       <div className="track-labels">
         {tracks.map(track=><div key={track} data-track={track}>{track}</div>)}
       </div>

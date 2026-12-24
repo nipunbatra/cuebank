@@ -337,7 +337,9 @@ function Library() {
     </main>
     {!isVideo && showBar && <PlayerBar player={player} items={results} onDownload={choose}/>}
     <footer className="frame flex items-center justify-between gap-3">
-      <span>Made with OpenAI Sound</span><div className="catalog-links"><a href="./library.csv" download>CSV</a><a href="./library.json">JSON</a></div><a href={repository} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a>
+      <span>Made with OpenAI Sound</span><div className="catalog-links">
+        <a href={release+'Cuebank-Studio.zip'} title="Every sound, video kit and catalog"><DownloadSimple size={16}/>Complete library · 832 MB</a>
+        <a href="./library.csv" download>CSV</a><a href="./library.json">JSON</a></div><a href={repository} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a>
     </footer>
     {modal && <Modal title={modal==='mixer'?'Mixer':modal==='pack'?'Project pack':'Download '+modal.title} close={()=>{player.stop();setModal(null)}}>
       {modal==='mixer'? <Mixer player={player} layers={layers} setLayers={setLayers} close={()=>{player.stop();setModal(null);if(tab==='Saved')browse('Library')}}/>:modal==='pack'?<ProjectPack items={results}/>:<Download key={modal.id} item={modal} player={player} choose={choose} related={similar(modal)}/>}

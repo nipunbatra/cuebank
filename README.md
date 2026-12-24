@@ -11,6 +11,10 @@ An original stereo sound collection for video, interactive demos and motion. Eac
 - Use the heart to save favorites in this browser. Select **+** to add up to six layers to the mixer, including one background score. Adjust the levels, offsets and ambience repeats, then export a WAV. Audio stays in the browser.
 - Choose the download icon for WAV, MP3 or a direct WAV link. Use WAV for gapless loops.
 
+## Offline library
+
+[Download Cuebank Studio](https://github.com/nipunbatra/cuebank/releases/download/v2.0.0/Cuebank-Studio.zip) for all 112 sounds, the six video kits, and CSV and JSON catalogs in one folder. Match the ID column in Catalog.csv to the filenames in WAV and MP3. Each video kit has its own editing notes and cue sheet.
+
 ## Video kits
 
 Pick an edit and click the colored clips or cue times to hear the cut in context. Open a source title to audition the original, copy its link or download it. The [kit index](https://nipunbatra.github.io/cuebank/kits/index.json) includes every edit point and source ID.
@@ -58,7 +62,7 @@ With Node 24 and npm installed, run `npm ci`, then `npm run dev`. The terminal p
 
 ## Publishing archives
 
-With NumPy and ffmpeg available, run `python3 scripts/video_kits.py dist-archives` to rebuild the six ZIPs, preview mixes and cue sheets from the edited tracks in the repository. Run `python3 scripts/pack_scores.py dist-archives/Cuebank-Scores.zip` for the music collection. Keep these archives outside the Pages artifact and Git. When releasing new packs, update the versioned release links in the site, kit index generator, legacy download page and README. Verify each release asset against the local ZIP.
+With NumPy and ffmpeg available, run `python3 scripts/video_kits.py dist-archives` to rebuild the six ZIPs, preview mixes and cue sheets from the edited tracks in the repository. Run `python3 scripts/pack_scores.py dist-archives/Cuebank-Scores.zip` for the music collection, then `python3 scripts/pack_library.py dist-archives` for the offline library. Keep these archives outside the Pages artifact and Git. When releasing new packs, update the versioned release links in the site, kit index generator, legacy download page and README. Verify each release asset against the local ZIP.
 
 ## Audio pipeline
 

@@ -22,7 +22,7 @@
 .transport .wave .progress{stroke:var(--orange)}
 .transport .icon{color:#fff;border:1px solid #55554f;flex:none;width:40px;height:40px;border-radius:10px}
 .transport .icon:hover{background:#40413c}
-.tracks{display:grid;grid-template-columns:126px 1fr;padding:22px 4px 38px 0;border-bottom:1px solid #ffffff24}
+.video-tracks{display:grid;grid-template-columns:126px 1fr;padding:22px 4px 38px 0;border-bottom:1px solid #ffffff24}
 .track-labels,.lanes{display:grid;gap:6px;position:relative}
 [data-track="Foreground"]{--track:#ff8350}
 [data-track="Background"]{--track:#9fc5f4}
@@ -78,7 +78,7 @@ li.cue-grid{font-size:15px}
  .mix-title{min-width:0}
  .mix-title h2{font-size:17px}
  .transport .icon{margin-left:auto;width:36px;height:36px}
- .tracks{grid-template-columns:86px 1fr;padding-top:15px;padding-bottom:33px}
+ .video-tracks{grid-template-columns:86px 1fr;padding-top:15px;padding-bottom:33px}
  .track-labels div{font-size:11px;gap:4px}
  .track-labels div::before{width:6px;height:6px}
  .lane{height:25px}
@@ -107,4 +107,4 @@ li.cue-grid{font-size:15px}
  .cue-grid a svg{display:none}
  li.cue-grid{font-size:12px}
 }
-@media(max-width:355px){.cue-seek svg,.voice-slots svg{display:none}.video-heading h1{font-size:37px}.tracks{grid-template-columns:75px 1fr}.track-labels div::before{display:none}}
+@media(max-width:355px){.cue-seek svg,.voice-slots svg{display:none}.video-heading h1{font-size:37px}.video-tracks{grid-template-columns:75px 1fr}.track-labels div::before{display:none}}
