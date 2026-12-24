@@ -836,5 +836,116 @@
     "loop": false,
     "wav": "audio/stone.wav",
     "mp3": "audio/stone.mp3"
+  },
+  {
+    "id": "gate",
+    "title": "Phase Shift",
+    "category": "Cinematic",
+    "tags": [
+      "portal",
+      "energy",
+      "implosion",
+      "science fiction",
+      "vortex",
+      "long",
+      "transition"
+    ],
+    "seconds": 17.24,
+    "loop": false,
+    "wav": "audio/gate.wav",
+    "mp3": "audio/gate.mp3"
+  },
+  {
+    "id": "storm",
+    "title": "Monsoon",
+    "category": "Cinematic",
+    "tags": [
+      "thunder",
+      "lightning",
+      "rain",
+      "weather",
+      "rumble",
+      "long"
+    ],
+    "seconds": 30.0,
+    "loop": false,
+    "wav": "audio/storm.wav",
+    "mp3": "audio/storm.mp3"
+  },
+  {
+    "id": "avalanche",
+    "title": "Avalanche",
+    "category": "Cinematic",
+    "tags": [
+      "snow",
+      "rock",
+      "roll",
+      "crash",
+      "mountain",
+      "ice",
+      "debris",
+      "long"
+    ],
+    "seconds": 26.14,
+    "loop": false,
+    "wav": "audio/avalanche.wav",
+    "mp3": "audio/avalanche.mp3"
+  },
+  {
+    "id": "foundry",
+    "title": "Hangar Door",
+    "category": "Cinematic",
+    "tags": [
+      "industrial",
+      "hydraulic",
+      "metal",
+      "steel",
+      "slam",
+      "latch",
+      "long"
+    ],
+    "seconds": 11.72,
+    "loop": false,
+    "wav": "audio/foundry.wav",
+    "mp3": "audio/foundry.mp3"
+  },
+  {
+    "id": "launch",
+    "title": "Ignition",
+    "category": "Cinematic",
+    "tags": [
+      "rocket",
+      "deep",
+      "roar",
+      "boom",
+      "impact",
+      "launch",
+      "space",
+      "rumble",
+      "long"
+    ],
+    "seconds": 25.46,
+    "loop": false,
+    "wav": "audio/launch.wav",
+    "mp3": "audio/launch.mp3"
+  },
+  {
+    "id": "coast",
+    "title": "Cliffside",
+    "category": "Cinematic",
+    "tags": [
+      "ocean",
+      "beach",
+      "waves",
+      "sea",
+      "coast",
+      "surf",
+      "water",
+      "long"
+    ],
+    "seconds": 45.0,
+    "loop": false,
+    "wav": "audio/coast.wav",
+    "mp3": "audio/coast.mp3"
   }
 ]

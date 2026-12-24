@@ -245,3 +245,63 @@ body:has(dialog[open]){overflow:hidden}
   .sound-name{gap:6px}
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+.use-note{font-size:12px;color:var(--muted);line-height:1.38;margin-top:4px;max-width:94%;text-wrap:balance}
+.score-row{min-height:93px}
+@media(max-width:1100px){
+  .fx-categories button{padding-inline:12px}
+}
+@media(max-width:990px){
+  .tools{align-items:stretch;flex-direction:column;margin-bottom:10px}
+  .search{order:-1;width:100%}
+  nav{gap:17px;margin-left:26px}
+  .header-inner .brand{font-size:24px}
+  nav button{font-size:14px}
+}
+@media(max-width:835px){
+  nav{gap:15px;margin-left:20px}
+  .header-inner .brand{font-size:22px}
+  nav button{gap:4px}
+  .header-inner .pack{padding-inline:11px}
+  .categories button{padding-inline:11px}
+  .score-row{min-height:108px}
+  .use-note{font-size:11px}
+}
+@media(max-width:735px){
+  nav{margin:0;justify-content:space-between;gap:0}
+  .fx-categories{flex-wrap:wrap}
+  .categories{padding:0;margin:0}
+  .categories button{padding-inline:10px}
+  .header-inner nav button{font-size:13.5px;gap:4px}
+  .score-row{min-height:112px}
+}
+@media(max-width:570px){
+  .fx-categories,.score-categories{display:flex;gap:6px;flex-wrap:wrap}
+  .categories button{flex:1 0 auto;padding-inline:9px;font-size:12.5px}
+  .score-row{min-height:110px}
+  .score-row .use-note{line-height:1.25;font-size:11px;max-width:100%;text-wrap:pretty}
+  .score-row .sound-name{align-items:flex-start}
+  .score-row .wave{margin-top:6px}
+}
+@media(max-width:410px){
+  .header-inner nav button{font-size:13px}
+  nav svg{width:16px}
+  .fx-categories button{padding-inline:8px;font-size:12px}
+}
+@media(max-width:370px){
+  .header-inner nav button{font-size:12.5px}
+  nav svg{display:none}
+  .fx-categories button{padding-inline:6px}
+  .use-note{display:none}
+  .score-row{min-height:96px}
+}
+@media(max-width:570px){
+  .score-categories button{flex-basis:28%}
+  .fx-categories button{flex-basis:21%;padding-inline:5px}
+}
+@media(max-width:350px){
+  .fx-categories button{font-size:11.5px}
+}
+@media(min-width:736px) and (max-width:804px){
+  .header-inner nav{margin-left:16px}
+  .header-inner nav svg{display:none}
+}

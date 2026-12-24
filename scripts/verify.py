@@ -52,3 +52,8 @@ with zipfile.ZipFile(archive) as pack:
 check_pair('reel',library['reel']['seconds'])
 print(len(catalog),'effects plus the reel passed. MP3 decoding:',bool(shutil.which('ffmpeg')))
 print(dict(Counter(i['category'] for i in catalog)))
+
+scores = json.loads((root/'src/scores.json').read_text())
+for item in scores['items']+[scores['reel']]:
+    check_pair(item['id'],item['seconds'])
+print(len(scores['items']),'scores plus their preview passed')

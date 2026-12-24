@@ -1,0 +1,90 @@
+[
+  {
+    "id": "vector",
+    "title": "Vector Walk",
+    "category": "Electronic",
+    "tags": "demo / technology / synth / data / pluck / code / diagram",
+    "description": "Soft pulses for diagrams and demos",
+    "score": true,
+    "seconds": 124.47,
+    "wav": "audio/vector.wav",
+    "mp3": "audio/vector.mp3"
+  },
+  {
+    "id": "margin",
+    "title": "Margin Notes",
+    "category": "Acoustic",
+    "tags": "piano / strings / lecture / documentary / narration / voiceover",
+    "description": "Sparse piano and strings for narration",
+    "score": true,
+    "seconds": 147.0,
+    "wav": "audio/margin.wav",
+    "mp3": "audio/margin.mp3"
+  },
+  {
+    "id": "timelapse",
+    "title": "Small Machines",
+    "category": "Chamber",
+    "tags": "pizzicato / mallets / time lapse / playful / experiment / process",
+    "description": "Plucked strings for playful experiments",
+    "score": true,
+    "seconds": 113.5,
+    "wav": "audio/timelapse.wav",
+    "mp3": "audio/timelapse.mp3"
+  },
+  {
+    "id": "horizon",
+    "title": "High Country",
+    "category": "Orchestral",
+    "tags": "drone / film / cinematic / reveal / nature / strings",
+    "description": "Slow strings for wide landscape shots",
+    "score": true,
+    "seconds": 147.0,
+    "wav": "audio/horizon.wav",
+    "mp3": "audio/horizon.mp3"
+  },
+  {
+    "id": "afterhours",
+    "title": "After Hours",
+    "category": "Jazz",
+    "tags": "late / coding / jazz / keys / drums / groove / relaxed",
+    "description": "Brushed drums and keys for coding sessions",
+    "score": true,
+    "seconds": 150.0,
+    "wav": "audio/afterhours.wav",
+    "mp3": "audio/afterhours.mp3"
+  },
+  {
+    "id": "proof",
+    "title": "First Light",
+    "category": "Ambient",
+    "tags": "calm / pad / slow / focus / lecture / narration / voiceover",
+    "description": "Soft pads for a quiet explanation",
+    "score": true,
+    "seconds": 147.15,
+    "wav": "audio/proof.wav",
+    "mp3": "audio/proof.mp3"
+  },
+  {
+    "id": "courtyard",
+    "title": "Courtyard",
+    "category": "Acoustic",
+    "tags": "guitar / travel / warm / walk / documentary / fieldwork",
+    "description": "Fingerpicked guitar for fieldwork and travel",
+    "score": true,
+    "seconds": 138.0,
+    "wav": "audio/courtyard.wav",
+    "mp3": "audio/courtyard.mp3"
+  },
+  {
+    "id": "latitude",
+    "title": "Open Road",
+    "category": "Indie",
+    "tags": "upbeat / guitar / intro / outro / montage / clip / fast",
+    "description": "Electric guitar for opening titles",
+    "score": true,
+    "seconds": 135.0,
+    "wav": "audio/latitude.wav",
+    "mp3": "audio/latitude.mp3"
+  }
+]

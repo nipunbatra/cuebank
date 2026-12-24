@@ -15,6 +15,7 @@ async function pcm(id) {
     throw Error('Invalid stereo PCM input')
   }
   const audio = { samples: new Int16Array(raw, 44), header: raw.slice(0, 44) }
+  if(sources.size>=8) sources.delete(sources.keys().next().value)
   sources.set(id, audio)
   return audio
 }

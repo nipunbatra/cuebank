@@ -3,7 +3,8 @@ import {DownloadSimple, Play, Stop, Trash, Plus, Stack} from '@phosphor-icons/re
 import {renderMix} from './mix'
 import data from './library.json'
 
-export const byId = Object.fromEntries(data.items.map(item=>[item.id,item]))
+import scores from './scores.json'
+export const byId = Object.fromEntries([...data.items,...scores.items].map(item=>[item.id,item]))
 export const layer = (id, level=80, start=0) => ({
   id,level,start,times:1,bed:byId[id].category==='Ambience'
 })
@@ -18,6 +19,7 @@ export default function Mixer({layers,setLayers,close,player}) {
   const [error,setError] = useState(false)
   const [revision,retry]=useState(0)
   const duration=Math.max(0,...layers.map(l=>l.start+byId[l.id].seconds*l.times))
+  const range=Math.max(12,...layers.map(l=>l.start),...layers.map(l=>Math.ceil(byId[l.id].seconds*l.times)))
   const playing=player.now.id==='mix' && player.now.playing
   const silent=layers.every(l=>l.level===0)
 
@@ -68,7 +70,7 @@ export default function Mixer({layers,setLayers,close,player}) {
             <input aria-label={byId[l.id].title+' level'} type="range" value={l.level} min={0} max={100} onChange={e=>update(l.id,{level:+e.target.value})}/>
           </label>
           <label>Start <span>{l.start.toFixed(2)}s</span>
-            <input aria-label={byId[l.id].title+' start'} type="range" value={l.start} min={0} max={12} step=".05" onChange={e=>update(l.id,{start:+e.target.value})}/>
+            <input aria-label={byId[l.id].title+' start'} type="range" value={l.start} min={0} max={range} step=".05" onChange={e=>update(l.id,{start:+e.target.value})}/>
           </label>
         </div>
       </div>)}

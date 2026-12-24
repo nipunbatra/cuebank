@@ -29,7 +29,7 @@ export function usePlayer(onError) {
     }
     if (current.current!==id || audio.error) {
       audio.pause()
-      audio.src = item.url || './audio/'+id+(id==='reel'?'.mp3':'.wav')
+      audio.src = item.url || './audio/'+id+(item.score || id.endsWith('reel') || item.category==='Cinematic'?'.mp3':'.wav')
       current.current=id
     }
     audio.loop=looping
