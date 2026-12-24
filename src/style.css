@@ -10,7 +10,8 @@ button:disabled,[aria-disabled=true]{opacity:.45;pointer-events:none}
 svg{flex-shrink:0}
 .mono,.micro,kbd,sup{font-family:"Geist Mono Variable",monospace}
 .frame{width:min(89.5%,1260px);margin-inline:auto}
-header{border-bottom:1px solid var(--line)}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:2}
+html{scroll-padding-top:116px}
 .header-inner,.brand,nav,nav button,.dark-button,.light-button,.text-action,.playControl,.search,.icon,.category,.sort,footer a,.toast,.toast button,.scene{display:flex;align-items:center}
 .header-inner{height:80px}
 .brand{gap:10px;font-size:27px;line-height:1;font-weight:730;letter-spacing:-1.25px}
@@ -162,6 +163,7 @@ body:has(dialog[open]){overflow:hidden}
   .pack{padding-inline:13px;font-size:13px;min-height:40px}
 }
 @media(max-width:735px){
+  header{top:-66px}
   .header-inner{height:auto;display:grid;grid-template-columns:1fr auto;grid-template-rows:66px 43px}
   .brand{font-size:24px;gap:8px;justify-self:start}
   .brand img{height:31px;width:31px}

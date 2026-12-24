@@ -45,9 +45,14 @@ def peaks(x):
     a=[np.abs(s).max() for s in np.array_split(x,260)]
     return np.rint(100*(np.array(a)/max(a))**0.66).astype(int).tolist()
 
-cuts={'ice':(.38,2.99),'break':(0,1.39),'tape':(.17,1.2),'wind':(.7,11.8),'wok':(0,3.7)}
+cuts={'ice':(.38,2.99),'break':(0,1.39),'tape':(.17,1.2),'wind':(.7,11.8),'wok':(0,3.7),
+      'marker':(.03,.64),'pencil':(.02,.93),'silk':(0,.68),'swoop':(.4,2.2),
+      'stone':(.18,1.73),'bass':(.03,3.8),'wood':(.17,1.18),'keyboard':(0,1.06)}
 # Center short piercing cues below the heavy hits. Let the longer engine pass fall away.
-trims={'pop':-5,'unlock':-6,'rewind':-4,'whip':-2,'drop':-3,'ice':-2,'car':-2,'jet':-2,'thud':-2,'cable':-3,'orbit':-2,'city':-3,'forest':-4,'wind':-2}
+trims={'pop':-5,'unlock':-6,'rewind':-4,'whip':-2,'drop':-3,'ice':-2,'car':-2,'jet':-2,'thud':-2,'cable':-3,'orbit':-2,'city':-3,'forest':-4,'wind':-2,
+       'flash':-6,'bass':-3,'slam':-3,'negative':-4,'marker':-3,'pencil':-4,
+       'silk':-3,'blip':-6,'slide':-2,'swoop':-3,'zip':-4,'glitch':-6,'shimmer':-5,
+       'erase':-5,'wood':-2,'dial':-3,'stone':-2,'stamp':-2,'fire':0,'crickets':-5,'stream':-3,'train':-3}
 def master(folder):
     for item in catalog:
         key=item['id']
@@ -67,8 +72,9 @@ def master(folder):
             else:
                 x=taper(x,0.0015,0.045)
         # Control isolated spikes on dry paper, rain and metal without crushing the tail.
-        if key in {'page','rain','wok','switch','click'}:
-            x=np.tanh(x*(2.6 if key in {'rain','page'} else 1.7)/np.max(abs(x)))
+        if key in {'page','rain','wok','switch','click','dial','snap','negative','fire','stone'}:
+            factor=5 if key=='fire' else 2.6 if key in {'rain','page','negative','dial'} else 1.7
+            x=np.tanh(x*factor/np.max(abs(x)))
         x=level(x,item['category']=='Ambience',trims.get(key,0))
         save(audio/key,x)
 
@@ -81,6 +87,10 @@ def package():
         index.append(dict(item,seconds=round(len(x)/rate,4),peaks=peaks(x)))
         for extension in ('wav','mp3'):
             files.append((audio/(key+'.'+extension),'Cuebank Vol 01/'+extension.upper()+'/'+item['category']+'/'+item['title']+'.'+extension))
+    manifest=[dict(id=i['id'],title=i['title'],category=i['category'],tags=i['tags'].split(' / '),
+                   seconds=i['seconds'],loop=i['category']=='Ambience',
+                   wav='audio/'+i['id']+'.wav',mp3='audio/'+i['id']+'.mp3') for i in index]
+    (public/'catalog.json').write_text(json.dumps(manifest,indent=2)+'\n')
     with zipfile.ZipFile(public/'Cuebank-Vol-01.zip','w',zipfile.ZIP_DEFLATED,compresslevel=5) as z:
         for source,name in files:z.write(source,name)
         z.write(root/'scripts/catalog.csv','Cuebank Vol 01/catalog.csv')

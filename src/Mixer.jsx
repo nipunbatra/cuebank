@@ -10,6 +10,7 @@ export const layer = (id, level=80, start=0) => ({
 const scenes = [
   ['Frozen lake',[layer('wind',50),layer('ice',90,1.2),layer('cable',28,2.2)]],
   ['Night drive',[layer('rain',68),layer('city',34),layer('car',94,1.5)]],
+  ['Slide reveal',[layer('swoop',54),layer('stamp',74,1.28),layer('shimmer',42,1.36)]],
   ['Deep dive',[layer('breaker',68),layer('kelp',90,2.1),layer('drop',78,4.5)]]
 ]
 export default function Mixer({layers,setLayers,close,player}) {

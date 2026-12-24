@@ -12,8 +12,8 @@ import Mixer,{byId,layer} from './Mixer'
 
 const categories = {Impacts:Lightning,Motion:Wind,Foley:HandPalm,Ambience:WaveSine,Interface:CursorClick}
 const filters=['All sounds',...Object.keys(categories)]
-const sorts=['Featured','Shortest first','Longest first','Name A–Z']
-const compare=[null,(a,b)=>a.seconds-b.seconds,(a,b)=>b.seconds-a.seconds,(a,b)=>a.title.localeCompare(b.title)]
+const sorts=['Featured','Shortest first','Longest first','Name A–Z','Newest first']
+const compare=[null,(a,b)=>a.seconds-b.seconds,(a,b)=>b.seconds-a.seconds,(a,b)=>a.title.localeCompare(b.title),(a,b)=>data.items.indexOf(b)-data.items.indexOf(a)]
 const repository='https://github.com/nipunbatra/cuebank'
 
 function useLibraryState(key,validate){
@@ -129,7 +129,7 @@ function Library() {
   const [layers,setLayers]=useLibraryState('mix',l=>l && Object.hasOwn(byId,l.id) && l.level>=0 && l.level<=100 && l.times>=1 && l.times<=4 && l.start>=0 && l.start<=12)
   const [category,setCategory]=useState(filters[0])
   const [query,setQuery]=useState('')
-  const [sort,setSort]=useState(0)
+  const [sort,setSort]=useState(()=>new URLSearchParams(location.search).get('sort')==='newest'?4:0)
   const [modal,setModal]=useState(null)
   const [toast,notify]=useState(null)
   const player=usePlayer(msg=>notify({msg}))
@@ -190,7 +190,7 @@ function Library() {
           </button>
           <button onClick={openMixer}><SlidersHorizontal size={19}/> Mixer {layers.length>0&&<sup>{layers.length}</sup>}</button>
         </nav>
-        <a className="dark-button pack ml-auto" href="./Cuebank-Vol-01.zip" download title={'WAV and MP3 · '+(data.packBytes/1e6).toFixed(1)+' MB ZIP'}>
+        <a className="dark-button pack ml-auto" href={"./Cuebank-Vol-01.zip?v="+data.packBytes} download title={'WAV and MP3 · '+(data.packBytes/1e6).toFixed(1)+' MB ZIP'}>
           <DownloadSimple size={19}/>Download pack
         </a>
       </div>

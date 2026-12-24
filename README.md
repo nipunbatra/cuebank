@@ -9,6 +9,10 @@ An original stereo effects collection for video, interactive demos and motion. E
 - Use the heart to save favorites in this browser. Select **+** to add up to six layers to the mixer. Adjust the levels, offsets and ambience repeats, then export a WAV. Audio stays in the browser.
 - Choose the download icon for WAV, MP3 or a direct WAV link. Use WAV for gapless loops.
 
+## Reuse in another project
+
+[The JSON catalog](https://nipunbatra.github.io/cuebank/catalog.json) lists titles, duration in seconds, categories, search terms and whether to loop the WAV. Resolve the WAV and MP3 paths relative to the catalog URL. To keep a project independent of future library updates, download the media you use.
+
 ## Run locally
 
 With Node 24 and npm installed, run `npm ci`, then `npm run dev`. The terminal prints the local URL. Run `npm run build` and `npm run preview` to test the static site. GitHub Actions publishes the built site on pushes to main.

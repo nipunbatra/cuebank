@@ -1,0 +1,840 @@
+[
+  {
+    "id": "break",
+    "title": "Cue Strike",
+    "category": "Impacts",
+    "tags": [
+      "billiards",
+      "scatter",
+      "crack",
+      "balls",
+      "hit",
+      "pool table"
+    ],
+    "seconds": 0.7879,
+    "loop": false,
+    "wav": "audio/break.wav",
+    "mp3": "audio/break.mp3"
+  },
+  {
+    "id": "orbit",
+    "title": "Orbital Sweep",
+    "category": "Motion",
+    "tags": [
+      "space",
+      "transition",
+      "zoom",
+      "riser",
+      "whoosh",
+      "reveal",
+      "bass"
+    ],
+    "seconds": 2.5654,
+    "loop": false,
+    "wav": "audio/orbit.wav",
+    "mp3": "audio/orbit.mp3"
+  },
+  {
+    "id": "rain",
+    "title": "Midnight Rain",
+    "category": "Ambience",
+    "tags": [
+      "alley",
+      "night",
+      "water",
+      "weather",
+      "city",
+      "bed"
+    ],
+    "seconds": 12.4,
+    "loop": true,
+    "wav": "audio/rain.wav",
+    "mp3": "audio/rain.mp3"
+  },
+  {
+    "id": "drop",
+    "title": "Single Drop",
+    "category": "Foley",
+    "tags": [
+      "liquid",
+      "water",
+      "plink",
+      "droplet",
+      "splash"
+    ],
+    "seconds": 0.3799,
+    "loop": false,
+    "wav": "audio/drop.wav",
+    "mp3": "audio/drop.mp3"
+  },
+  {
+    "id": "ice",
+    "title": "Lake Fracture",
+    "category": "Impacts",
+    "tags": [
+      "ice",
+      "crack",
+      "frozen",
+      "snap",
+      "shatter"
+    ],
+    "seconds": 2.4034,
+    "loop": false,
+    "wav": "audio/ice.wav",
+    "mp3": "audio/ice.mp3"
+  },
+  {
+    "id": "pop",
+    "title": "Bubble Pop",
+    "category": "Interface",
+    "tags": [
+      "ui",
+      "appear",
+      "notification",
+      "elastic",
+      "button"
+    ],
+    "seconds": 0.2121,
+    "loop": false,
+    "wav": "audio/pop.wav",
+    "mp3": "audio/pop.mp3"
+  },
+  {
+    "id": "jet",
+    "title": "Jet Flyby",
+    "category": "Motion",
+    "tags": [
+      "plane",
+      "aircraft",
+      "swoosh",
+      "flypast",
+      "pass",
+      "engine"
+    ],
+    "seconds": 4.1797,
+    "loop": false,
+    "wav": "audio/jet.wav",
+    "mp3": "audio/jet.mp3"
+  },
+  {
+    "id": "page",
+    "title": "Page Turn",
+    "category": "Foley",
+    "tags": [
+      "paper",
+      "book",
+      "flip",
+      "slide",
+      "rustle",
+      "transition"
+    ],
+    "seconds": 0.9585,
+    "loop": false,
+    "wav": "audio/page.wav",
+    "mp3": "audio/page.mp3"
+  },
+  {
+    "id": "forest",
+    "title": "Redwood Morning",
+    "category": "Ambience",
+    "tags": [
+      "birds",
+      "forest",
+      "nature",
+      "breeze",
+      "leaves",
+      "chirp"
+    ],
+    "seconds": 12.4,
+    "loop": true,
+    "wav": "audio/forest.wav",
+    "mp3": "audio/forest.mp3"
+  },
+  {
+    "id": "whip",
+    "title": "Quick Swish",
+    "category": "Motion",
+    "tags": [
+      "whip",
+      "fast",
+      "air",
+      "whoosh",
+      "pan",
+      "swipe",
+      "transition"
+    ],
+    "seconds": 0.341,
+    "loop": false,
+    "wav": "audio/whip.wav",
+    "mp3": "audio/whip.mp3"
+  },
+  {
+    "id": "tape",
+    "title": "Tape Deck",
+    "category": "Foley",
+    "tags": [
+      "record",
+      "play",
+      "latch",
+      "machine",
+      "button",
+      "click"
+    ],
+    "seconds": 0.5804,
+    "loop": false,
+    "wav": "audio/tape.wav",
+    "mp3": "audio/tape.mp3"
+  },
+  {
+    "id": "thud",
+    "title": "Heavy Landing",
+    "category": "Impacts",
+    "tags": [
+      "thud",
+      "thump",
+      "deep",
+      "slam",
+      "bass",
+      "hit"
+    ],
+    "seconds": 0.9375,
+    "loop": false,
+    "wav": "audio/thud.wav",
+    "mp3": "audio/thud.mp3"
+  },
+  {
+    "id": "unlock",
+    "title": "Glass Bloom",
+    "category": "Interface",
+    "tags": [
+      "ui",
+      "success",
+      "chime",
+      "notification",
+      "done",
+      "confirm",
+      "unlock"
+    ],
+    "seconds": 0.843,
+    "loop": false,
+    "wav": "audio/unlock.wav",
+    "mp3": "audio/unlock.mp3"
+  },
+  {
+    "id": "car",
+    "title": "Rally Pass",
+    "category": "Motion",
+    "tags": [
+      "rally",
+      "rev",
+      "engine",
+      "pass",
+      "racing",
+      "car"
+    ],
+    "seconds": 4.4,
+    "loop": false,
+    "wav": "audio/car.wav",
+    "mp3": "audio/car.mp3"
+  },
+  {
+    "id": "wok",
+    "title": "Hot Wok",
+    "category": "Foley",
+    "tags": [
+      "kitchen",
+      "cooking",
+      "sizzle",
+      "flame",
+      "pan",
+      "fry"
+    ],
+    "seconds": 2.7135,
+    "loop": false,
+    "wav": "audio/wok.wav",
+    "mp3": "audio/wok.mp3"
+  },
+  {
+    "id": "breaker",
+    "title": "Wave Break",
+    "category": "Impacts",
+    "tags": [
+      "ocean",
+      "sea",
+      "surf",
+      "crash",
+      "splash",
+      "foam",
+      "water"
+    ],
+    "seconds": 5.9622,
+    "loop": false,
+    "wav": "audio/breaker.wav",
+    "mp3": "audio/breaker.mp3"
+  },
+  {
+    "id": "kelp",
+    "title": "Kelp Forest",
+    "category": "Ambience",
+    "tags": [
+      "underwater",
+      "bubbles",
+      "ocean",
+      "sea",
+      "water",
+      "current"
+    ],
+    "seconds": 11.4,
+    "loop": true,
+    "wav": "audio/kelp.wav",
+    "mp3": "audio/kelp.mp3"
+  },
+  {
+    "id": "switch",
+    "title": "Toggle Switch",
+    "category": "Interface",
+    "tags": [
+      "ui",
+      "mechanical",
+      "on",
+      "flick",
+      "click",
+      "metal"
+    ],
+    "seconds": 0.1312,
+    "loop": false,
+    "wav": "audio/switch.wav",
+    "mp3": "audio/switch.mp3"
+  },
+  {
+    "id": "rewind",
+    "title": "Tape Rewind",
+    "category": "Motion",
+    "tags": [
+      "zip",
+      "tape",
+      "reverse",
+      "whoosh",
+      "scratch",
+      "transition"
+    ],
+    "seconds": 0.847,
+    "loop": false,
+    "wav": "audio/rewind.wav",
+    "mp3": "audio/rewind.mp3"
+  },
+  {
+    "id": "city",
+    "title": "Rooftop Traffic",
+    "category": "Ambience",
+    "tags": [
+      "city",
+      "street",
+      "night",
+      "car",
+      "distant",
+      "urban",
+      "hum"
+    ],
+    "seconds": 12.4,
+    "loop": true,
+    "wav": "audio/city.wav",
+    "mp3": "audio/city.mp3"
+  },
+  {
+    "id": "cable",
+    "title": "Cable Tension",
+    "category": "Impacts",
+    "tags": [
+      "steel",
+      "bridge",
+      "metal",
+      "twang",
+      "resonant",
+      "wire",
+      "strike"
+    ],
+    "seconds": 3.0025,
+    "loop": false,
+    "wav": "audio/cable.wav",
+    "mp3": "audio/cable.mp3"
+  },
+  {
+    "id": "shutter",
+    "title": "35mm Shutter",
+    "category": "Foley",
+    "tags": [
+      "analog",
+      "camera",
+      "film",
+      "photo",
+      "snap",
+      "click"
+    ],
+    "seconds": 0.393,
+    "loop": false,
+    "wav": "audio/shutter.wav",
+    "mp3": "audio/shutter.mp3"
+  },
+  {
+    "id": "wind",
+    "title": "Mountain Pass",
+    "category": "Ambience",
+    "tags": [
+      "air",
+      "cold",
+      "wind",
+      "alpine",
+      "weather",
+      "gust"
+    ],
+    "seconds": 9.5,
+    "loop": true,
+    "wav": "audio/wind.wav",
+    "mp3": "audio/wind.mp3"
+  },
+  {
+    "id": "click",
+    "title": "Mouse Click",
+    "category": "Interface",
+    "tags": [
+      "ui",
+      "computer",
+      "select",
+      "tick",
+      "plastic",
+      "button"
+    ],
+    "seconds": 0.3023,
+    "loop": false,
+    "wav": "audio/click.wav",
+    "mp3": "audio/click.mp3"
+  },
+  {
+    "id": "keyboard",
+    "title": "Key Burst",
+    "category": "Foley",
+    "tags": [
+      "typing",
+      "enter",
+      "mechanical",
+      "office",
+      "computer",
+      "code",
+      "demo"
+    ],
+    "seconds": 0.6239,
+    "loop": false,
+    "wav": "audio/keyboard.wav",
+    "mp3": "audio/keyboard.mp3"
+  },
+  {
+    "id": "swoop",
+    "title": "Air Riser",
+    "category": "Motion",
+    "tags": [
+      "reverse",
+      "whoosh",
+      "zoom",
+      "build",
+      "transition",
+      "tension",
+      "inhale"
+    ],
+    "seconds": 1.587,
+    "loop": false,
+    "wav": "audio/swoop.wav",
+    "mp3": "audio/swoop.mp3"
+  },
+  {
+    "id": "flash",
+    "title": "Crystal Ping",
+    "category": "Interface",
+    "tags": [
+      "ui",
+      "accept",
+      "success",
+      "glass",
+      "correct",
+      "quiz",
+      "notification"
+    ],
+    "seconds": 0.4855,
+    "loop": false,
+    "wav": "audio/flash.wav",
+    "mp3": "audio/flash.mp3"
+  },
+  {
+    "id": "marker",
+    "title": "Marker Squeak",
+    "category": "Foley",
+    "tags": [
+      "marker",
+      "draw",
+      "sketch",
+      "squeak",
+      "class",
+      "diagram",
+      "write"
+    ],
+    "seconds": 0.4487,
+    "loop": false,
+    "wav": "audio/marker.wav",
+    "mp3": "audio/marker.mp3"
+  },
+  {
+    "id": "fire",
+    "title": "Log Fire",
+    "category": "Ambience",
+    "tags": [
+      "fireplace",
+      "warm",
+      "crackle",
+      "campfire",
+      "flames",
+      "cozy"
+    ],
+    "seconds": 16.4,
+    "loop": true,
+    "wav": "audio/fire.wav",
+    "mp3": "audio/fire.mp3"
+  },
+  {
+    "id": "bass",
+    "title": "Deep Boom",
+    "category": "Impacts",
+    "tags": [
+      "cinema",
+      "sub",
+      "trailer",
+      "hit",
+      "rumble",
+      "title",
+      "bass"
+    ],
+    "seconds": 3.5023,
+    "loop": false,
+    "wav": "audio/bass.wav",
+    "mp3": "audio/bass.mp3"
+  },
+  {
+    "id": "slide",
+    "title": "Card Slide",
+    "category": "Motion",
+    "tags": [
+      "swipe",
+      "quick",
+      "transition",
+      "pan",
+      "whoosh",
+      "presentation",
+      "screen"
+    ],
+    "seconds": 0.4345,
+    "loop": false,
+    "wav": "audio/slide.wav",
+    "mp3": "audio/slide.mp3"
+  },
+  {
+    "id": "blip",
+    "title": "Data Point",
+    "category": "Interface",
+    "tags": [
+      "ui",
+      "chart",
+      "sonar",
+      "blip",
+      "beep",
+      "graph",
+      "plot",
+      "animation"
+    ],
+    "seconds": 0.4438,
+    "loop": false,
+    "wav": "audio/blip.wav",
+    "mp3": "audio/blip.mp3"
+  },
+  {
+    "id": "pencil",
+    "title": "Graphite",
+    "category": "Foley",
+    "tags": [
+      "pencil",
+      "paper",
+      "draw",
+      "scratch",
+      "sketch",
+      "diagram",
+      "write"
+    ],
+    "seconds": 0.91,
+    "loop": false,
+    "wav": "audio/pencil.wav",
+    "mp3": "audio/pencil.mp3"
+  },
+  {
+    "id": "stamp",
+    "title": "Rubber Stamp",
+    "category": "Impacts",
+    "tags": [
+      "desk",
+      "paper",
+      "approve",
+      "stamp",
+      "finish",
+      "title",
+      "complete"
+    ],
+    "seconds": 0.3359,
+    "loop": false,
+    "wav": "audio/stamp.wav",
+    "mp3": "audio/stamp.mp3"
+  },
+  {
+    "id": "zip",
+    "title": "Signal Zip",
+    "category": "Motion",
+    "tags": [
+      "science fiction",
+      "data",
+      "digital",
+      "laser",
+      "transition",
+      "energy"
+    ],
+    "seconds": 1.0672,
+    "loop": false,
+    "wav": "audio/zip.wav",
+    "mp3": "audio/zip.mp3"
+  },
+  {
+    "id": "crickets",
+    "title": "Night Meadow",
+    "category": "Ambience",
+    "tags": [
+      "crickets",
+      "insect",
+      "grass",
+      "nature",
+      "summer",
+      "dark",
+      "field"
+    ],
+    "seconds": 16.4,
+    "loop": true,
+    "wav": "audio/crickets.wav",
+    "mp3": "audio/crickets.mp3"
+  },
+  {
+    "id": "negative",
+    "title": "Static Error",
+    "category": "Interface",
+    "tags": [
+      "ui",
+      "warning",
+      "deny",
+      "wrong",
+      "quiz",
+      "fail",
+      "no",
+      "buzz"
+    ],
+    "seconds": 0.3247,
+    "loop": false,
+    "wav": "audio/negative.wav",
+    "mp3": "audio/negative.mp3"
+  },
+  {
+    "id": "silk",
+    "title": "Silk Sweep",
+    "category": "Foley",
+    "tags": [
+      "fabric",
+      "cloth",
+      "swipe",
+      "soft",
+      "whoosh",
+      "curtain",
+      "reveal"
+    ],
+    "seconds": 0.68,
+    "loop": false,
+    "wav": "audio/silk.wav",
+    "mp3": "audio/silk.mp3"
+  },
+  {
+    "id": "wood",
+    "title": "Oak Knock",
+    "category": "Impacts",
+    "tags": [
+      "door",
+      "wood",
+      "knock",
+      "solid",
+      "hit",
+      "hollow",
+      "tap"
+    ],
+    "seconds": 0.6091,
+    "loop": false,
+    "wav": "audio/wood.wav",
+    "mp3": "audio/wood.mp3"
+  },
+  {
+    "id": "glitch",
+    "title": "Pixel Glitch",
+    "category": "Motion",
+    "tags": [
+      "distortion",
+      "digital",
+      "transition",
+      "error",
+      "static",
+      "noise"
+    ],
+    "seconds": 1.1495,
+    "loop": false,
+    "wav": "audio/glitch.wav",
+    "mp3": "audio/glitch.mp3"
+  },
+  {
+    "id": "train",
+    "title": "Window Seat",
+    "category": "Ambience",
+    "tags": [
+      "railway",
+      "train",
+      "travel",
+      "carriage",
+      "wheels",
+      "transit"
+    ],
+    "seconds": 16.4,
+    "loop": true,
+    "wav": "audio/train.wav",
+    "mp3": "audio/train.mp3"
+  },
+  {
+    "id": "dial",
+    "title": "Dial Scroll",
+    "category": "Interface",
+    "tags": [
+      "ui",
+      "dial",
+      "click",
+      "tick",
+      "slider",
+      "rotary",
+      "select"
+    ],
+    "seconds": 0.5152,
+    "loop": false,
+    "wav": "audio/dial.wav",
+    "mp3": "audio/dial.mp3"
+  },
+  {
+    "id": "snap",
+    "title": "Finger Snap",
+    "category": "Foley",
+    "tags": [
+      "hand",
+      "click",
+      "snap",
+      "cut",
+      "human",
+      "transition"
+    ],
+    "seconds": 0.1698,
+    "loop": false,
+    "wav": "audio/snap.wav",
+    "mp3": "audio/snap.mp3"
+  },
+  {
+    "id": "slam",
+    "title": "Locker Slam",
+    "category": "Impacts",
+    "tags": [
+      "metal",
+      "door",
+      "shut",
+      "hit",
+      "steel",
+      "clang",
+      "close"
+    ],
+    "seconds": 1.2772,
+    "loop": false,
+    "wav": "audio/slam.wav",
+    "mp3": "audio/slam.mp3"
+  },
+  {
+    "id": "stream",
+    "title": "Pebble Creek",
+    "category": "Ambience",
+    "tags": [
+      "water",
+      "river",
+      "nature",
+      "stream",
+      "bubble",
+      "trickle"
+    ],
+    "seconds": 16.4,
+    "loop": true,
+    "wav": "audio/stream.wav",
+    "mp3": "audio/stream.mp3"
+  },
+  {
+    "id": "shimmer",
+    "title": "Glass Dust",
+    "category": "Motion",
+    "tags": [
+      "sparkle",
+      "magic",
+      "particles",
+      "transition",
+      "shimmer",
+      "reveal"
+    ],
+    "seconds": 1.8293,
+    "loop": false,
+    "wav": "audio/shimmer.wav",
+    "mp3": "audio/shimmer.mp3"
+  },
+  {
+    "id": "erase",
+    "title": "Dismiss",
+    "category": "Interface",
+    "tags": [
+      "ui",
+      "close",
+      "remove",
+      "back",
+      "hide",
+      "bubble",
+      "undo"
+    ],
+    "seconds": 0.3672,
+    "loop": false,
+    "wav": "audio/erase.wav",
+    "mp3": "audio/erase.mp3"
+  },
+  {
+    "id": "stone",
+    "title": "Stone Scatter",
+    "category": "Impacts",
+    "tags": [
+      "rock",
+      "crunch",
+      "break",
+      "debris",
+      "rubble",
+      "crack",
+      "shatter"
+    ],
+    "seconds": 1.1335,
+    "loop": false,
+    "wav": "audio/stone.wav",
+    "mp3": "audio/stone.mp3"
+  }
+]
