@@ -53,9 +53,13 @@ trims={'pop':-5,'unlock':-6,'rewind':-4,'whip':-2,'drop':-3,'ice':-2,'car':-2,'j
        'flash':-6,'bass':-3,'slam':-3,'negative':-4,'marker':-3,'pencil':-4,
        'silk':-3,'blip':-6,'slide':-2,'swoop':-3,'zip':-4,'glitch':-6,'shimmer':-5,
        'erase':-5,'wood':-2,'dial':-3,'stone':-2,'stamp':-2,'fire':0,'crickets':-5,'stream':-3,'train':-3}
-def master(folder):
+trims.update(slate=-4,walk=-1,gravel=-2,bag=-3,pen=-2,book=-3,chalk=-3,mug=-4,
+             door=-2,crowd=0,swirl=-3,type=-2,glow=-8,cursor=-2,cut=-4,swell=-3,
+             studio=-12,campus=-4,cafe=-4,metro=-4)
+def master(folder,only=None):
     for item in catalog:
         key=item['id']
+        if only is not None and key not in only:continue
         if item['category']=='Cinematic':continue  # edited in longform.py
         x=read(folder/(key+'.wav'))
         x-=x.mean(axis=0)
@@ -73,7 +77,7 @@ def master(folder):
             else:
                 x=taper(x,0.0015,0.045)
         # Control isolated spikes on dry paper, rain and metal without crushing the tail.
-        if key in {'page','rain','wok','switch','click','dial','snap','negative','fire','stone'}:
+        if key in {'page','rain','wok','switch','click','dial','slate','walk','gravel','pen','cursor','crowd','mug','chalk','snap','negative','fire','stone'}:
             factor=5 if key=='fire' else 2.6 if key in {'rain','page','negative','dial'} else 1.7
             x=np.tanh(x*factor/np.max(abs(x)))
         x=level(x,item['category']=='Ambience',trims.get(key,0))

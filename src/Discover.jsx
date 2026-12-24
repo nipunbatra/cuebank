@@ -4,19 +4,24 @@ import {PlayControl,Wave} from './Player'
 import {byId} from './Mixer'
 
 export const kits={
-  'Lectures':['margin','proof','marker','pencil','page','click','blip','unlock','flash','negative','slide','kaveri'],
-  'Product demos':['vector','stepwell','latitude','keyboard','pop','click','dial','whip','slide','zip','shimmer','stamp'],
-  'Fieldwork':['saffron','courtyard','neem','river','forest','crickets','rain','stream','train','city','coast','shutter'],
-  'Intros & outros':['latitude','horizon','lantern','timelapse','swoop','orbit','glitch','bass','cable','ice','gate','slam'],
-  'Quiet scenes':['proof','cedar','moonjar','neem','margin','kaveri','afterhours','rain','wind','fire','kelp']
+  'Lectures':['seed','riddle','chalk','book','pen','studio','linen','margin','proof','marker','pencil','page','click','blip','unlock','flash','negative','slide','kaveri'],
+  'Product demos':['prism','pivot','orbitend','cursor','glow','laneway','vector','stepwell','latitude','keyboard','pop','click','dial','whip','slide','zip','shimmer','stamp'],
+  'Fieldwork':['campus','peacock','indigo','garba','gravel','bag','saffron','courtyard','neem','river','forest','crickets','rain','stream','train','city','coast','shutter'],
+  'Intros & outros':['prism','seed','arch','peacock','signoff','porch','orbitend','curtain','slate','latitude','horizon','lantern','timelapse','swoop','orbit','glitch','bass','cable','ice','gate','slam'],
+  'Quiet scenes':['paperlake','trace','studio','linen','proof','cedar','moonjar','neem','margin','kaveri','afterhours','rain','wind','fire','kelp']
 }
 export const scoreGroups={
-  Indian:['neem','stepwell','kaveri','saffron'],
-  'East Asian':['cedar','river','lantern','moonjar'],
-  Narration:['margin','proof','afterhours','horizon','neem','cedar','moonjar','river'],
-  Demos:['vector','timelapse','afterhours','stepwell','lantern'],
-  Cinematic:['margin','horizon','proof','saffron','river'],
-  Upbeat:['timelapse','courtyard','latitude','vector','stepwell','lantern']
+  Intros:['prism','seed','arch','peacock','latitude'],
+  Background:['linen','indigo','trace','archive','laneway','paperlake','margin','proof','afterhours','neem','moonjar','cedar','vector','kaveri','river','courtyard'],
+  Foreground:['daytrip','sprint','garba','blueridge','latitude','horizon','stepwell','lantern','timelapse','saffron'],
+  Chapters:['pivot','leaf','riddle','fold'],
+  Outros:['signoff','porch','orbitend','curtain'],
+  Indian:['neem','stepwell','kaveri','saffron','indigo','peacock','garba'],
+  'East Asian':['cedar','river','lantern','moonjar','paperlake','fold'],
+  Narration:['linen','indigo','trace','archive','laneway','paperlake','margin','proof','afterhours','horizon','neem','cedar','moonjar','river'],
+  Demos:['prism','pivot','orbitend','laneway','vector','timelapse','afterhours','stepwell','lantern'],
+  Cinematic:['arch','curtain','blueridge','archive','margin','horizon','proof','saffron','river'],
+  Upbeat:['daytrip','garba','sprint','signoff','timelapse','courtyard','latitude','vector','stepwell','lantern']
 }
 const synonyms={
   whoosh:'swish swoosh sweep swish transition',motion:'animation',cinematic:'film movie scene',
@@ -24,11 +29,12 @@ const synonyms={
   foley:'physical object everyday',impacts:'impact hit punch',indian:'india desi south asia',
   japanese:'japan east asia oriental',chinese:'china east asia oriental',korean:'korea east asia oriental',
   narration:'voiceover explainer teaching lecture speech',demos:'demo tutorial screencast product',
-  upbeat:'happy energetic bright',quiet:'soft gentle calm slow',water:'liquid'
+  intros:'opener opening logo title',outros:'ending closer credits end screen',chapters:'bumper interlude change',
+  foreground:'montage feature',background:'underscore bed',upbeat:'happy energetic bright',quiet:'soft gentle calm slow',water:'liquid'
 }
 export function matches(item,query) {
   const groups=[...Object.entries(kits),...Object.entries(scoreGroups)].filter(([,ids])=>ids.includes(item.id)).map(([name])=>name)
-  const raw=[item.id,item.title,item.category,item.tags,item.description,...groups,item.score?'music instrumental background score soundtrack':'effect sfx audio'].join(' ').toLowerCase()
+  const raw=[item.id,item.title,item.category,item.tags,item.description,...groups,item.score?'music instrumental score soundtrack':'effect sfx audio'].join(' ').toLowerCase()
   const index=raw+' '+Object.entries(synonyms).filter(([word])=>raw.includes(word)).map(([,extra])=>extra).join(' ')
   return query.toLowerCase().trim().replace(/[-_,]+/g,' ').split(/\s+/).every(term=>index.includes(term))
 }

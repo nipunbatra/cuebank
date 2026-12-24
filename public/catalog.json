@@ -947,5 +947,361 @@
     "loop": false,
     "wav": "audio/coast.wav",
     "mp3": "audio/coast.mp3"
+  },
+  {
+    "id": "slate",
+    "title": "Clapperboard",
+    "category": "Foley",
+    "tags": [
+      "film",
+      "clap",
+      "slate",
+      "sync",
+      "intro",
+      "set",
+      "foreground"
+    ],
+    "seconds": 0.5009,
+    "loop": false,
+    "wav": "audio/slate.wav",
+    "mp3": "audio/slate.mp3"
+  },
+  {
+    "id": "walk",
+    "title": "Hallway Steps",
+    "category": "Foley",
+    "tags": [
+      "walk",
+      "indoor",
+      "footsteps",
+      "office",
+      "shoes",
+      "foreground"
+    ],
+    "seconds": 4.6404,
+    "loop": false,
+    "wav": "audio/walk.wav",
+    "mp3": "audio/walk.mp3"
+  },
+  {
+    "id": "gravel",
+    "title": "Trail Steps",
+    "category": "Foley",
+    "tags": [
+      "footsteps",
+      "fieldwork",
+      "walk",
+      "outdoor",
+      "gravel",
+      "foreground"
+    ],
+    "seconds": 5.082,
+    "loop": false,
+    "wav": "audio/gravel.wav",
+    "mp3": "audio/gravel.mp3"
+  },
+  {
+    "id": "bag",
+    "title": "Gear Bag",
+    "category": "Foley",
+    "tags": [
+      "zipper",
+      "equipment",
+      "fieldwork",
+      "camera bag",
+      "zip",
+      "fabric",
+      "foreground"
+    ],
+    "seconds": 1.0557,
+    "loop": false,
+    "wav": "audio/bag.wav",
+    "mp3": "audio/bag.mp3"
+  },
+  {
+    "id": "pen",
+    "title": "Pen Click",
+    "category": "Foley",
+    "tags": [
+      "writing",
+      "desk",
+      "pen",
+      "tiny",
+      "mechanical",
+      "click",
+      "foreground"
+    ],
+    "seconds": 0.7703,
+    "loop": false,
+    "wav": "audio/pen.wav",
+    "mp3": "audio/pen.mp3"
+  },
+  {
+    "id": "book",
+    "title": "Book Close",
+    "category": "Impacts",
+    "tags": [
+      "book",
+      "desk",
+      "paper",
+      "classroom",
+      "finish",
+      "close",
+      "thump"
+    ],
+    "seconds": 0.7595,
+    "loop": false,
+    "wav": "audio/book.wav",
+    "mp3": "audio/book.mp3"
+  },
+  {
+    "id": "chalk",
+    "title": "Blackboard",
+    "category": "Foley",
+    "tags": [
+      "chalk",
+      "lecture",
+      "teaching",
+      "write",
+      "sketch",
+      "classroom",
+      "blackboard",
+      "foreground"
+    ],
+    "seconds": 3.0,
+    "loop": false,
+    "wav": "audio/chalk.wav",
+    "mp3": "audio/chalk.mp3"
+  },
+  {
+    "id": "mug",
+    "title": "Coffee Break",
+    "category": "Foley",
+    "tags": [
+      "cup",
+      "kitchen",
+      "coffee",
+      "mug",
+      "desk",
+      "table",
+      "foreground"
+    ],
+    "seconds": 0.441,
+    "loop": false,
+    "wav": "audio/mug.wav",
+    "mp3": "audio/mug.mp3"
+  },
+  {
+    "id": "door",
+    "title": "Door Latch",
+    "category": "Foley",
+    "tags": [
+      "entrance",
+      "door",
+      "latch",
+      "home",
+      "arrival",
+      "room",
+      "foreground"
+    ],
+    "seconds": 1.4806,
+    "loop": false,
+    "wav": "audio/door.wav",
+    "mp3": "audio/door.mp3"
+  },
+  {
+    "id": "crowd",
+    "title": "Warm Applause",
+    "category": "Foley",
+    "tags": [
+      "clapping",
+      "audience",
+      "applause",
+      "success",
+      "end",
+      "talk",
+      "presentation",
+      "foreground"
+    ],
+    "seconds": 5.5864,
+    "loop": false,
+    "wav": "audio/crowd.wav",
+    "mp3": "audio/crowd.mp3"
+  },
+  {
+    "id": "swirl",
+    "title": "Reverse Air",
+    "category": "Motion",
+    "tags": [
+      "transition",
+      "rise",
+      "suction",
+      "zoom",
+      "whoosh",
+      "reverse"
+    ],
+    "seconds": 0.61,
+    "loop": false,
+    "wav": "audio/swirl.wav",
+    "mp3": "audio/swirl.mp3"
+  },
+  {
+    "id": "type",
+    "title": "Typewriter",
+    "category": "Foley",
+    "tags": [
+      "typing",
+      "vintage",
+      "title",
+      "typewriter",
+      "mechanical",
+      "foreground"
+    ],
+    "seconds": 1.0237,
+    "loop": false,
+    "wav": "audio/type.wav",
+    "mp3": "audio/type.mp3"
+  },
+  {
+    "id": "glow",
+    "title": "Highlight",
+    "category": "Interface",
+    "tags": [
+      "notification",
+      "emphasis",
+      "highlight",
+      "data",
+      "graphical",
+      "shimmer",
+      "ui"
+    ],
+    "seconds": 1.0951,
+    "loop": false,
+    "wav": "audio/glow.wav",
+    "mp3": "audio/glow.mp3"
+  },
+  {
+    "id": "cursor",
+    "title": "Counter Roll",
+    "category": "Interface",
+    "tags": [
+      "data",
+      "progress",
+      "count",
+      "counter",
+      "ticking",
+      "numbers",
+      "ui"
+    ],
+    "seconds": 0.6637,
+    "loop": false,
+    "wav": "audio/cursor.wav",
+    "mp3": "audio/cursor.mp3"
+  },
+  {
+    "id": "cut",
+    "title": "Hard Cut",
+    "category": "Motion",
+    "tags": [
+      "transition",
+      "whoosh",
+      "impact",
+      "whip",
+      "cut",
+      "action"
+    ],
+    "seconds": 0.4638,
+    "loop": false,
+    "wav": "audio/cut.wav",
+    "mp3": "audio/cut.mp3"
+  },
+  {
+    "id": "swell",
+    "title": "Pressure Rise",
+    "category": "Motion",
+    "tags": [
+      "tension",
+      "riser",
+      "reveal",
+      "build",
+      "low",
+      "trailer",
+      "transition"
+    ],
+    "seconds": 3.991,
+    "loop": false,
+    "wav": "audio/swell.wav",
+    "mp3": "audio/swell.mp3"
+  },
+  {
+    "id": "studio",
+    "title": "Studio Air",
+    "category": "Ambience",
+    "tags": [
+      "indoor",
+      "interview",
+      "silent",
+      "room tone",
+      "lecture",
+      "fill",
+      "quiet"
+    ],
+    "seconds": 18.4,
+    "loop": true,
+    "wav": "audio/studio.wav",
+    "mp3": "audio/studio.mp3"
+  },
+  {
+    "id": "campus",
+    "title": "Campus Morning",
+    "category": "Ambience",
+    "tags": [
+      "india",
+      "campus",
+      "outdoors",
+      "birds",
+      "distant",
+      "morning",
+      "fieldwork"
+    ],
+    "seconds": 20.4,
+    "loop": true,
+    "wav": "audio/campus.wav",
+    "mp3": "audio/campus.mp3"
+  },
+  {
+    "id": "cafe",
+    "title": "Caf\u00e9 Table",
+    "category": "Ambience",
+    "tags": [
+      "cafe",
+      "coffee",
+      "crockery",
+      "indoors",
+      "room tone",
+      "kitchen",
+      "city"
+    ],
+    "seconds": 18.4,
+    "loop": true,
+    "wav": "audio/cafe.wav",
+    "mp3": "audio/cafe.mp3"
+  },
+  {
+    "id": "metro",
+    "title": "Metro Ride",
+    "category": "Ambience",
+    "tags": [
+      "metro",
+      "subway",
+      "urban",
+      "train",
+      "city",
+      "commute"
+    ],
+    "seconds": 19.4,
+    "loop": true,
+    "wav": "audio/metro.wav",
+    "mp3": "audio/metro.mp3"
   }
 ]

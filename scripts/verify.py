@@ -66,3 +66,25 @@ for r in records:
         raw=(public/'audio'/(r['id']+'.'+kind)).read_bytes()
         assert len(raw)==r[kind+'Bytes'] and hashlib.sha256(raw).hexdigest()==r[kind+'SHA256']
 print('Verified project catalog and hashes')
+
+kits = json.loads((root/'src/video.json').read_text())
+web = json.loads((public/'kits/index.json').read_text())
+sources = {r['id']:r for r in records}
+assert len(kits)==len(web)==len({k['slug'] for k in kits})
+for item, entry in zip(kits,web):
+    assert item['cues']==entry['cues'] and len(item['peaks'])==260
+    assert entry['archive'].endswith('/'+item['archive'])
+    assert entry['url'].endswith(item['url'][1:])
+    assert all(0<=start<end<=item['seconds'] for start,end in item['narration'])
+    assert {c['track'] for c in item['cues']}=={'Ambience','Foreground','Background','Effects'}
+    for cue in item['cues']:
+        source = sources[cue['id']]
+        assert source['title']==cue['title'] and source['page']==cue['page']
+        assert 0<=cue['at']<cue['end']<=item['seconds']
+        assert source['loop'] or cue['offset']+cue['end']-cue['at']<=source['seconds']+.0001
+    mp3 = public/item['url']
+    assert mp3.stat().st_size>1000
+    if shutil.which('ffmpeg'):
+        raw = subprocess.check_output(['ffmpeg','-v','error','-xerror','-i',str(mp3),'-ar','48000','-ac','2','-f','s16le','-'])
+        assert abs(len(raw)//4-item['seconds']*48000)<=1152
+print(len(kits),'video kits and their cue sheets passed')

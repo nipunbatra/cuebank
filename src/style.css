@@ -442,3 +442,20 @@ body:has(.player-bar) .toast{bottom:90px}
   .quick-kits button:first-of-type{margin-left:0}
   .quick-kits button[aria-pressed=true]{text-decoration:none}
 }
+
+.score-categories{flex-wrap:wrap}
+@media(min-width:736px){
+  .score-categories button{padding-inline:13px}
+  nav{gap:clamp(16px,2.1vw,34px);margin-left:clamp(25px,4vw,75px)}
+}
+@media(min-width:736px) and (max-width:990px){
+  nav{gap:16px;margin-left:20px}
+  .header-inner nav svg{display:none}
+  .header-inner .pack{padding-inline:10px;font-size:13px}
+}
+@media(max-width:510px){
+  .header-inner nav svg{display:none}
+  .header-inner nav button{gap:3px}
+  nav sup{min-width:15px;line-height:16px;font-size:10px}
+}
+@media(max-width:365px){.header-inner nav button{font-size:11.5px}nav sup{font-size:9px;min-width:11px;padding-inline:1px}}

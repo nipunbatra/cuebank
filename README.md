@@ -1,8 +1,8 @@
 # Cuebank
 
-[Browse the sound library](https://nipunbatra.github.io/cuebank/) · [Download 54 effects](https://nipunbatra.github.io/cuebank/Cuebank-Vol-01.zip)
+[Browse the sound library](https://nipunbatra.github.io/cuebank/) · [Download 74 effects](https://nipunbatra.github.io/cuebank/Cuebank-Vol-01.zip)
 
-[Browse 16 instrumental scores](https://nipunbatra.github.io/cuebank/?tab=scores) · [Download all scores](https://nipunbatra.github.io/cuebank/Cuebank-Scores.zip) · [Indian scores](https://nipunbatra.github.io/cuebank/?tab=scores&category=Indian) · [East Asian scores](https://nipunbatra.github.io/cuebank/?tab=scores&category=East+Asian) · [Cinematic effects](https://nipunbatra.github.io/cuebank/?category=Cinematic)
+[Browse 38 instrumental scores](https://nipunbatra.github.io/cuebank/?tab=scores) · [Download all scores](https://github.com/nipunbatra/cuebank/releases/download/v2.0.0/Cuebank-Scores.zip) · [Indian scores](https://nipunbatra.github.io/cuebank/?tab=scores&category=Indian) · [East Asian scores](https://nipunbatra.github.io/cuebank/?tab=scores&category=East+Asian) · [Cinematic effects](https://nipunbatra.github.io/cuebank/?category=Cinematic)
 
 An original stereo sound collection for video, interactive demos and motion. Each sound has a 48 kHz, 16-bit stereo PCM WAV and an MP3 copy. The sounds were generated with OpenAI Sound and edited for this library. The [OpenAI Developers demo](https://x.com/OpenAIDevs/status/2135893530501685493/video/1) inspired several of the scenes. The pack contains no samples from the video.
 
@@ -11,11 +11,26 @@ An original stereo sound collection for video, interactive demos and motion. Eac
 - Use the heart to save favorites in this browser. Select **+** to add up to six layers to the mixer, including one background score. Adjust the levels, offsets and ambience repeats, then export a WAV. Audio stays in the browser.
 - Choose the download icon for WAV, MP3 or a direct WAV link. Use WAV for gapless loops.
 
+## Video kits
+
+Pick an edit and click the colored clips or cue times to hear the cut in context. Open a source title to audition the original, copy its link or download it. The [kit index](https://nipunbatra.github.io/cuebank/kits/index.json) includes every edit point and source ID.
+
+| Soundtrack | Length | Suggested time for voiceover |
+| --- | --- | --- |
+| [Product demo](https://nipunbatra.github.io/cuebank/?video=demo) | 1:00 | 0:05–0:23 and 0:28–0:46 |
+| [Quiz lesson](https://nipunbatra.github.io/cuebank/?video=lesson) | 0:45 | 0:05–0:16 and 0:23–0:30 |
+| [India field diary](https://nipunbatra.github.io/cuebank/?video=field) | 1:30 | 0:08–0:33 and 0:57–1:18 |
+| [Short documentary](https://nipunbatra.github.io/cuebank/?video=documentary) | 2:00 | 0:10–0:38 and 0:42–1:09 |
+| [City reel](https://nipunbatra.github.io/cuebank/?video=reel) | 0:30 | 0:03–0:09 |
+| [River journey](https://nipunbatra.github.io/cuebank/?video=travel) | 1:15 | 0:05–0:28 and 0:35–0:55 |
+
+Choose **Get kit** for a stereo mix (WAV and MP3), four aligned WAV stems, a CSV cue sheet and editing notes. To mix your own, start Foreground, Background, Effects and Ambience together at 0:00. Leave the initial silence in place and mute the full mix. Add your narration separately. Each cue sheet records the source offsets, levels, fades and links to the original files.
+
 ## Scores for video
 
-Choose **Scores** and listen to the 1 minute 52 second reel. It plays seven seconds from each track in the featured order. For interviews and lectures, try Margin Notes and First Light. For experiments, try Vector Walk and Small Machines. High Country and Open Road work well over landscape shots and opening titles. The scores have a separate [JSON catalog](https://nipunbatra.github.io/cuebank/scores.json).
+Choose **Scores** and listen to the 1 minute 52 second reel. It plays seven seconds from each of the original 16 tracks. Use the Intros, Background, Foreground, Chapters and Outros filters to audition music by its role in the edit. For interviews and lectures, try Margin Notes and First Light. For experiments, try Vector Walk and Small Machines. High Country and Open Road work well over landscape shots and opening titles. The scores have a separate [JSON catalog](https://nipunbatra.github.io/cuebank/scores.json).
 
-The new scores draw on Indian, Chinese, Japanese and Korean instrumental styles. Instrument names describe the intended sounds of generated music. They do not identify live performers or archival recordings.
+The regional scores draw on Indian, Chinese, Japanese and Korean instrumental styles. Instrument names describe the intended sounds of generated music. They do not identify live performers or archival recordings.
 
 ## Reuse in another project
 
@@ -39,7 +54,11 @@ cuebank get cedar --format mp3 -o previews
 
 ## Run locally
 
-With Node 24 and npm installed, run `npm ci`, then `npm run dev`. The terminal prints the local URL. Run `npm run build` and `npm run preview` to test the static site. To serve the complete score ZIP locally, run `python3 scripts/pack_scores.py dist/Cuebank-Scores.zip` after building. GitHub Actions automatically builds this large file and publishes the built site on pushes to main.
+With Node 24 and npm installed, run `npm ci`, then `npm run dev`. The terminal prints the local URL. Run `npm run build` and `npm run preview` to test the static site. GitHub Actions checks the catalog and publishes the static site on pushes to main. The score and video kit archives live in [Releases](https://github.com/nipunbatra/cuebank/releases) to keep duplicate WAVs out of Pages. The earlier score ZIP path opens a download page.
+
+## Publishing archives
+
+With NumPy and ffmpeg available, run `python3 scripts/video_kits.py dist-archives` to rebuild the six ZIPs, preview mixes and cue sheets from the edited tracks in the repository. Run `python3 scripts/pack_scores.py dist-archives/Cuebank-Scores.zip` for the music collection. Keep these archives outside the Pages artifact and Git. When releasing new packs, update the versioned release links in the site, kit index generator, legacy download page and README. Verify each release asset against the local ZIP.
 
 ## Audio pipeline
 

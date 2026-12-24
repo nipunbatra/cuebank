@@ -6,6 +6,7 @@ import {Heart, SlidersHorizontal, MagnifyingGlass, DownloadSimple, Plus, Check, 
 import '@fontsource-variable/geist'
 import '@fontsource-variable/geist-mono'
 import './style.css'
+import VideoKits, {videoKits, release} from './VideoKits'
 import data from './library.json'
 import scores from './scores.json'
 import {usePlayer,PlayControl,Wave} from './Player'
@@ -139,7 +140,9 @@ function SoundRow({item,player,saved,added,onSave,onAdd,onDownload}) {
 }
 
 function Library() {
-  const [tab,setTab]=useState(initialItem?.score || choices.get('tab')==='scores'?'Scores':'Library')
+  const [video,setVideo]=useState(videoKits.find(k=>k.slug===choices.get('video'))||videoKits[0])
+  const [tab,setTab]=useState(!initialItem && (choices.has('video')||choices.get('tab')==='video')?'Video':initialItem?.score || choices.get('tab')==='scores'?'Scores':'Library')
+  const isVideo=tab==='Video'
   const music=tab==='Scores'
   const options=music?scoreFilters:tab==='Saved'?['All saved','Effects','Scores']:filters
   const [saved,setSaved]=useLibraryState('saved',id=>Object.hasOwn(byId,id))
@@ -164,7 +167,7 @@ function Library() {
   },[toast])
   useEffect(()=>{
     function keys(e){
-      if (e.key==='/' && !modal && !e.metaKey && !e.ctrlKey && !e.altKey && document.activeElement!==search.current){
+      if (e.key==='/' && search.current && !modal && !e.metaKey && !e.ctrlKey && !e.altKey && document.activeElement!==search.current){
         e.preventDefault()
         search.current.focus()
       }
@@ -192,9 +195,10 @@ function Library() {
     if(kit)url.searchParams.set('kit',kit)
     if(kit && scope!=='All')url.searchParams.set('scope',scope)
     if(length)url.searchParams.set('length',length)
+    if(isVideo)url.search='?video='+video.slug
     if(modal?.id)url.search='?sound='+modal.id
     history.replaceState({},'',url)
-  },[tab,category,sort,kit,length,query,modal,scope])
+  },[tab,category,sort,kit,length,query,modal,scope,video])
   function openMixer(){
     player.stop()
     notify(null)
@@ -218,6 +222,10 @@ function Library() {
     return match && inRange[length](item.seconds) && matches(item,query)
   })
   if(sort)results.sort(compare[sort])
+  else if(music && !kit && scoreGroups[category]){
+    const order=scoreGroups[category]
+    results.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id))
+  }
   function choose(item){
     player.stop()
     setModal(item)
@@ -249,17 +257,19 @@ function Library() {
         <nav aria-label="Main">
           <button className={tab==='Library'?'current':''} aria-pressed={tab==='Library'} onClick={()=>browse('Library')}>Effects</button>
           <button className={music?'current':''} aria-pressed={music} onClick={()=>browse('Scores')}><MusicNotes size={18}/> Scores</button>
+          <button className={isVideo?'current':''} aria-pressed={isVideo} onClick={()=>browse('Video')}><FilmStrip size={18}/> Video kits</button>
           <button className={tab==='Saved'?'current':''} aria-pressed={tab==='Saved'} onClick={()=>browse('Saved')}>
             <Heart size={18}/> Saved {saved.length>0&&<sup>{saved.length}</sup>}
           </button>
           <button onClick={openMixer}><SlidersHorizontal size={19}/> Mixer {layers.length>0&&<sup>{layers.length}</sup>}</button>
         </nav>
-        {isSaved||kit?<button className="dark-button pack ml-auto" disabled={!results.length} onClick={()=>choose('pack')}><FolderSimple size={20}/>Project ZIP</button>:<a className="dark-button pack ml-auto" href={music?'./Cuebank-Scores.zip?v=16':"./Cuebank-Vol-01.zip?v="+data.packBytes} download title={music?'All instrumental scores · WAV and MP3':'WAV and MP3 · '+(data.packBytes/1e6).toFixed(1)+' MB ZIP'}>
+        {isVideo?<a className="dark-button pack ml-auto" href={release+video.archive} title={video.title+' · Mix, stems and cue sheet'}><DownloadSimple size={19}/>Get kit · {Math.ceil(video.size/1e6)} MB</a>:isSaved||kit?<button className="dark-button pack ml-auto" disabled={!results.length} onClick={()=>choose('pack')}><FolderSimple size={20}/>Project ZIP</button>:<a className="dark-button pack ml-auto" href={music?release+'Cuebank-Scores.zip':"./Cuebank-Vol-01.zip?v="+data.packBytes} download title={music?'All instrumental scores · WAV and MP3':'WAV and MP3 · '+(data.packBytes/1e6).toFixed(1)+' MB ZIP'}>
           <DownloadSimple size={19}/>{music?'Get scores':'Download pack'}
         </a>}
       </div>
     </header>
     <main className="frame">
+      {isVideo?<VideoKits video={video} player={player} select={setVideo} choose={choose}/>:<>
       {tab!=='Saved'?<Cover player={player} music={music}/>:<section className="saved-head">
         <h1>Saved sounds</h1>
         <p className="sub">{saved.length} {saved.length===1?'sound':'sounds'} saved in this browser.</p>
@@ -323,8 +333,9 @@ function Library() {
           <><MagnifyingGlass size={30}/><h2>No matching sounds</h2>
             <button className="dark-button" onClick={reset}>Clear filters</button></>}
       </div>}
+      </>}
     </main>
-    {showBar && <PlayerBar player={player} items={results} onDownload={choose}/>}
+    {!isVideo && showBar && <PlayerBar player={player} items={results} onDownload={choose}/>}
     <footer className="frame flex items-center justify-between gap-3">
       <span>Made with OpenAI Sound</span><div className="catalog-links"><a href="./library.csv" download>CSV</a><a href="./library.json">JSON</a></div><a href={repository} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a>
     </footer>

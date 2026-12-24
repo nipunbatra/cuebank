@@ -53,3 +53,23 @@ avalanche,Avalanche,Cinematic,snow / rock / roll / crash / mountain / ice / debr
 foundry,Hangar Door,Cinematic,industrial / hydraulic / metal / steel / slam / latch / long
 launch,Ignition,Cinematic,rocket / deep / roar / boom / impact / launch / space / rumble / long
 coast,Cliffside,Cinematic,ocean / beach / waves / sea / coast / surf / water / long
+slate,Clapperboard,Foley,film / clap / slate / sync / intro / set / foreground
+walk,Hallway Steps,Foley,walk / indoor / footsteps / office / shoes / foreground
+gravel,Trail Steps,Foley,footsteps / fieldwork / walk / outdoor / gravel / foreground
+bag,Gear Bag,Foley,zipper / equipment / fieldwork / camera bag / zip / fabric / foreground
+pen,Pen Click,Foley,writing / desk / pen / tiny / mechanical / click / foreground
+book,Book Close,Impacts,book / desk / paper / classroom / finish / close / thump
+chalk,Blackboard,Foley,chalk / lecture / teaching / write / sketch / classroom / blackboard / foreground
+mug,Coffee Break,Foley,cup / kitchen / coffee / mug / desk / table / foreground
+door,Door Latch,Foley,entrance / door / latch / home / arrival / room / foreground
+crowd,Warm Applause,Foley,clapping / audience / applause / success / end / talk / presentation / foreground
+swirl,Reverse Air,Motion,transition / rise / suction / zoom / whoosh / reverse
+type,Typewriter,Foley,typing / vintage / title / typewriter / mechanical / foreground
+glow,Highlight,Interface,notification / emphasis / highlight / data / graphical / shimmer / ui
+cursor,Counter Roll,Interface,data / progress / count / counter / ticking / numbers / ui
+cut,Hard Cut,Motion,transition / whoosh / impact / whip / cut / action
+swell,Pressure Rise,Motion,tension / riser / reveal / build / low / trailer / transition
+studio,Studio Air,Ambience,indoor / interview / silent / room tone / lecture / fill / quiet
+campus,Campus Morning,Ambience,india / campus / outdoors / birds / distant / morning / fieldwork
+cafe,Café Table,Ambience,cafe / coffee / crockery / indoors / room tone / kitchen / city
+metro,Metro Ride,Ambience,metro / subway / urban / train / city / commute
